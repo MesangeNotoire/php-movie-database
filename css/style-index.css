@@ -1,0 +1,13 @@
+:root {
+  --blue: #5497A7;
+  --white: #F5F1ED;
+  --black: #252323;
+  --gold: #FCA311;
+  --copper: #D66853;
+  font-family: 'alfaslab-one', sans-serif;
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+body *{
+    box-sizing: border-box;
+}
