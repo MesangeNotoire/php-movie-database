@@ -25,6 +25,9 @@
     <div id="films-tendance">
         <?php include '../Movie-database/layout/films-tendance.php'; ?>
     </div>
+    <div id="bottom-menu">
+        <?php include './layout/footer.php'; ?>
+    </div>
 </body>
 
 </html>
