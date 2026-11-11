@@ -48,6 +48,17 @@ body {
     border-radius: .75rem;
   }
 
+  .user-form2 {
+    width: 400px;
+    height: 500px;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border-radius: .75rem;
+  }
+
   .user-info {
     display: flex;
     flex-direction: column;
@@ -68,29 +79,30 @@ body {
     }
   }
 
-  #identifiant-user {
+  #identifiant-user, #confirmation-password, #mail-user, #password-user {
     display: flex;
     justify-items: center;
-    gap : 3em;
+    gap: 1.5em
   }
 
-  #password-user {
-    display: flex;
-    justify-items: center;
-    gap : 2em;
-  }
 
-  #userid, #password {
+  #userid, #password, #password2, #useremail {
     width: 10em;
     height: 2em;
+    display: flex;
+    align-items: center;
+  
   }
+
+
 
   label {
     font-size: 1em;
     margin-left: 2em;
+    flex-grow: 1;
   }
 
-  #se-connecter {
+  #se-connecter, #account-creation {
     display: flex;
     justify-self: center;
     margin-top: 1em;
@@ -110,7 +122,7 @@ body {
     padding: 10px 12px;
   }
 
-  #se-connecter:hover {
+  #se-connecter:hover, #account-creation:hover {
     background-color: var(--white);
     color: var(--copper);
   }

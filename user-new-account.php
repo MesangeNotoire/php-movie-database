@@ -21,19 +21,27 @@
     </div>
 
     <div class="user-login">
-        <div class="user-form">
+        <div class="user-form2">
             <div> <img id="profile-picture" src="./images-ressources/user-circle.svg"></div>
             <div class="user-info">
                 <form action="/action_page.php" method="get">
-                    <label for="id">Votre identifiant</label>
-                    <input type="text" id="userid" name="userid"><br><br>
+                    <div id="identifiant-user">
+                        <label for="id">Votre identifiant</label>
+                        <input type="text" id="userid" name="userid"><br><br>
+                    </div>
+                    <div id="mail-user">
                     <label for="fname">Adresse e-mail</label>
                     <input type="email" id="useremail" name="useremail"><br><br>
+                    </div>
+                    <div id="password-user">
                     <label for="password">Mot de passe</label>
                     <input type="text" id="password" name="password"><br><br>
+                    </div>
+                    <div id="confirmation-password">
                     <label for="checkpassword">Vérifier le mot de passe</label>
                     <input type="text" id="password2" name="password2"><br><br>
-                    <input type="submit" value="Créer un compte">
+                    </div>
+                    <input type="submit" value="Créer un compte" id="account-creation">
                 </form>
             </div>
         </div>
