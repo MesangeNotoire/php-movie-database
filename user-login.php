@@ -31,6 +31,7 @@
                     <input type="text" id="password" name="password"><br><br>
                     <input type="submit" value="Submit">
                 </form>
+                <p><a href="./user-new-account.php" id="create-account">Pas encore de compte?</p>
             </div>
         </div>
     </div>

@@ -60,3 +60,10 @@ body {
     height: 150px;
     padding-bottom: 2em;
   }
+
+  #create-account {
+    cursor:pointer;
+    :hover{
+      text-decoration: underline;
+    }
+  }
