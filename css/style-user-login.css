@@ -1,0 +1,62 @@
+:root {
+  --blue: #5497A7;
+  --white: #F5F1ED;
+  --black: #252323;
+  --gold: #FCA311;
+  --copper: #D66853;
+  font-family: 'Montserrat', sans-serif;
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+body {
+    background-color: var(--white);
+}
+
+.banner {
+    width: 100%;
+    background-color: var(--gold);
+}
+ 
+ 
+ #logo-container {
+    margin-right: auto;
+    padding-left: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 1em;
+    #logo {
+        width: 6rem;
+        height: 5rem;
+    }
+  }
+
+  .user-login {
+    display: flex;
+    justify-content: center;
+    margin-top: 3em;
+  }
+
+  .user-form {
+    width: 350px;
+    height: 400px;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border-radius: .75rem;
+  }
+
+  .user-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  #profile-picture {
+    width: 150px;
+    height: 150px;
+    padding-bottom: 2em;
+  }

@@ -6,7 +6,7 @@
         <li><a href="about.html">Action</a></li>
         <li><a href="famille.html">Famille</a></li>
     </ul>
-    <div><img src="../images-ressources/user-circle.svg" alt="Accéder à mon profil" class="icon"></div>
+    <div><img src="../images-ressources/user-circle.svg" alt="Accéder à mon profil" class="icon" a href="../user-login.php"></div>
     <div><img src="../images-ressources/basket.svg" alt="Accéder au panier" class="icon"></div>
     <div><img src="../images-ressources/moon.svg" alt="Passer en mode sombre" class="icon"></div>
 </nav>
