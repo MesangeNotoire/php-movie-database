@@ -4,10 +4,23 @@
   --black: #252323;
   --gold: #FCA311;
   --copper: #D66853;
-  font-family: 'alfaslab-one', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-family: 'Source Sans 3', sans-serif;
 }
 
 body *{
     box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--white);
+}
+
+h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3rem;
+    color: var(--copper);
+    text-align: center;
 }

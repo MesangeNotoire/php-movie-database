@@ -7,19 +7,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
 
     <title>Accueil</title>
     <link rel="stylesheet" type="text/css" href="./css/style-index.css">
     <link rel="stylesheet" type="text/css" href="../css/style-top-menu.css">
+    <link rel="stylesheet" type="text/css" href="../css/style-cards.css">
+
 
 </head>
 
 <body>
     <div id="top-menu">
-    <?php include './layout/header.php'; ?>
+        <?php include './layout/header.php'; ?>
     </div>
-
+    <h1> Tendance en ce moment </h1>
+    <div id="films-tendance">
+        <?php include '../Movie-database/layout/films-tendance.php'; ?>
+    </div>
 </body>
 
 </html>
