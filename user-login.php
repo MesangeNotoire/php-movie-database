@@ -25,11 +25,15 @@
             <div> <img id="profile-picture" src="./images-ressources/user-circle.svg"></div>
             <div class="user-info">
                 <form action="/action_page.php" method="get">
+                    <div id="identifiant-user">
                     <label for="fname">Identifiant</label>
                     <input type="text" id="userid" name="userid"><br><br>
+                    </div>
+                    <div id="password-user">
                     <label for="userid">Mot de passe</label>
                     <input type="text" id="password" name="password"><br><br>
-                    <input type="submit" value="Submit">
+                    </div>
+                    <input id="se-connecter" type="submit" value="Se connecter">
                 </form>
                 <p><a href="./user-new-account.php" id="create-account">Pas encore de compte?</p>
             </div>

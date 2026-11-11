@@ -67,3 +67,50 @@ body {
       text-decoration: underline;
     }
   }
+
+  #identifiant-user {
+    display: flex;
+    justify-items: center;
+    gap : 3em;
+  }
+
+  #password-user {
+    display: flex;
+    justify-items: center;
+    gap : 2em;
+  }
+
+  #userid, #password {
+    width: 10em;
+    height: 2em;
+  }
+
+  label {
+    font-size: 1em;
+    margin-left: 2em;
+  }
+
+  #se-connecter {
+    display: flex;
+    justify-self: center;
+    margin-top: 1em;
+    background: var(--copper);
+    border: 1px solid var(--copper);
+    border-radius: 6px;
+    box-shadow: rgba(0, 0, 0, 0.1) 1px 2px 4px;
+    box-sizing: border-box;
+    color: var(--white);
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 16px;
+    min-height: 40px;
+    outline: 0;
+    padding: 10px 12px;
+  }
+
+  #se-connecter:hover {
+    background-color: var(--white);
+    color: var(--copper);
+  }
