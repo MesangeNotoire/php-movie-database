@@ -34,13 +34,13 @@
 
 
 
-h3 {
+/*h3 {
     font-family: 'Source Sans 3', sans-serif;
     width: 100%;
     text-align: center;
     color: var(--gold);
     margin-bottom: 0;
-}
+}*/
 
 .affiche-film {
     width: 225px;

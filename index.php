@@ -22,11 +22,20 @@
         <?php include './layout/header.php'; ?>
     </div>
 
-    <div id="hero-banner"> 
-        <div id="banner-wrapper"> <img src="./images-ressources/hero-banner.png" alt="" id="first-picture"> </div>
-        <h2> Movie Database & Co. </h2>
-        <h3> Un clic, un film. </h3>
-        <a href="">Se connecter</a>
+    <div id="hero-banner">
+        <div id="banner-wrapper">
+            <img src="" alt="" id="first-picture">
+            <div id="banner-elements">
+                <div id="titles">
+                    <h2> Movie Database & Co. </h2>
+                    <h3> Un clic, un film. </h3>
+                </div>
+                <div id="buttons">
+                    <a href="" class="button">Se connecter</a>
+                    <a href="" class="button">Rechercher un film</a>
+                </div>
+            </div>
+        </div>
     </div>
 
 
@@ -36,8 +45,8 @@
     </div>
 
     <div id="searchbar">
-        <input type="search" placeholder="Rechercher un super film..."/>
-        <img src="./images-ressources/magnifying-glass.svg" alt="clique pour lancer la recherche" id="search"/>
+        <input type="search" placeholder="Rechercher un super film..." />
+        <img src="./images-ressources/magnifying-glass.svg" alt="clique pour lancer la recherche" id="search" />
     </div>
 
     <div id="bottom-menu">
