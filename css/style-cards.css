@@ -1,9 +1,13 @@
 :root {
   --blue: #5497A7;
-  --white: #F5F1ED;
+  --white: #Ffffff;
   --black: #252323;
+  --grey: #3A3B3C;
   --gold: #FCA311;
   --copper: #D66853;
+  --dark: #242526;
+  --mauve : #BC96E6;
+  --grape : #5A5097;
   font-family: 'Montserrat', sans-serif;
   font-family: 'Source Sans 3', sans-serif;
 }
@@ -21,7 +25,7 @@
 .card {
     width: 300px;
     height: 475px;
-    background-color: white;
+    background-color: var(--grey);
     display: flex;
     align-items: center;
     flex-direction: column;

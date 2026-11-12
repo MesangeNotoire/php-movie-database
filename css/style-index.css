@@ -1,9 +1,14 @@
 :root {
   --blue: #5497A7;
-  --white: #F5F1ED;
+  --white: #Ffffff;
   --black: #252323;
+  --grey: #3A3B3C;
   --gold: #FCA311;
   --copper: #D66853;
+  --dark: #242526;
+  --mauve : #BC96E6;
+  --grape : #5A5097;
+
   font-family: 'Montserrat', sans-serif;
   font-family: 'Source Sans 3', sans-serif;
 }
@@ -15,12 +20,31 @@ body *{
 body {
     margin: 0;
     padding: 0;
-    background-color: var(--white);
+    background-color: var(--grey);
 }
 
 h1 {
     font-family: 'Montserrat', sans-serif;
     font-size: 3rem;
-    color: var(--copper);
+    color: var(--mauve);
     text-align: center;
+}
+
+#searchbar {
+    display: flex;
+    justify-content: center;
+}
+
+input[type="search"]  {
+        background-color: white;
+        border-color: var(--grape);
+        border-style: double;
+        border-radius: .75rem;
+        width: 20em;
+        height: 2em;
+    }
+
+#search {
+    width: 20px;
+    height: 20px;
 }

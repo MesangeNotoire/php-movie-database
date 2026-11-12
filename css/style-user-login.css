@@ -1,20 +1,24 @@
 :root {
   --blue: #5497A7;
-  --white: #F5F1ED;
+  --white: #Ffffff;
   --black: #252323;
+  --grey: #3A3B3C;
   --gold: #FCA311;
   --copper: #D66853;
+  --dark: #242526;
+  --mauve : #BC96E6;
+  --grape : #5A5097;
   font-family: 'Montserrat', sans-serif;
   font-family: 'Source Sans 3', sans-serif;
 }
 
 body {
-    background-color: var(--white);
+    background-color: var(--dark);
 }
 
 .banner {
     width: 100%;
-    background-color: var(--gold);
+    background-color: var(--grey);
 }
  
  
@@ -40,18 +44,18 @@ body {
   .user-form {
     width: 350px;
     height: 400px;
-    background-color: white;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     border-radius: .75rem;
+    background-color: var(--grape);
   }
 
   .user-form2 {
     width: 400px;
     height: 500px;
-    background-color: white;
+    background-color: var(--grape);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -100,14 +104,15 @@ body {
     font-size: 1em;
     margin-left: 2em;
     flex-grow: 1;
+    color: white;
   }
 
   #se-connecter, #account-creation {
     display: flex;
     justify-self: center;
     margin-top: 1em;
-    background: var(--copper);
-    border: 1px solid var(--copper);
+    background: var(--mauve);
+    border: 1px solid var(--mauve);
     border-radius: 6px;
     box-shadow: rgba(0, 0, 0, 0.1) 1px 2px 4px;
     box-sizing: border-box;
@@ -124,5 +129,9 @@ body {
 
   #se-connecter:hover, #account-creation:hover {
     background-color: var(--white);
-    color: var(--copper);
+    color: var(--mauve);
+  }
+
+  #create-account {
+    color: white;
   }
