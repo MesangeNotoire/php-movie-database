@@ -21,6 +21,15 @@
     <div id="top-menu">
         <?php include './layout/header.php'; ?>
     </div>
+
+    <div id="hero-banner"> 
+        <div id="banner-wrapper"> <img src="./images-ressources/hero-banner.png" alt="" id="first-picture"> </div>
+        <h2> Movie Database & Co. </h2>
+        <h3> Un clic, un film. </h3>
+        <a href="">Se connecter</a>
+    </div>
+
+
     <h1> Tendance en ce moment </h1>
     <div id="films-tendance">
         <?php include '../Movie-database/layout/films-tendance.php'; ?>

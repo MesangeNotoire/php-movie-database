@@ -11,13 +11,16 @@
 
     <title>Connexion</title>
     <link rel="stylesheet" type="text/css" href="./css/style-user-login.css">
+    <link rel="stylesheet" type="text/css" href="./css/style-index.css">
+    <link rel="stylesheet" type="text/css" href="../css/style-top-menu.css">
+    <link rel="stylesheet" type="text/css" href="../css/style-cards.css">
 
 </head>
 
 <body>
 
-    <div class="banner">
-        <div id="logo-container"><img id="logo" src="../images-ressources/logo.png" alt="Retour à la page d'accueil" id="logo" a href="./index.php"></div>
+    <div id="top-menu">
+        <?php include './layout/header.php'; ?>
     </div>
 
     <div class="user-login">
@@ -38,6 +41,9 @@
                 <p><a href="./user-new-account.php" id="create-account">Pas encore de compte?</p>
             </div>
         </div>
+    </div>
+    <div id="bottom-menu">
+        <?php include './layout/footer.php'; ?>
     </div>
 
 
