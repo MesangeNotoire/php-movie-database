@@ -39,10 +39,15 @@
     </div>
 
 
+<!-- Créer une fonction pour venir chercher dans la base de données les films de 2026 -->
+
     <h1> Tendance en ce moment </h1>
     <div id="films-tendance">
         <?php include '../Movie-database/layout/films-tendance.php'; ?>
     </div>
+
+
+<!-- Paramétrer la recherche en temps réel -->
 
     <div id="searchbar">
         <input type="search" placeholder="Rechercher un super film..." />

@@ -23,6 +23,13 @@
         <?php include './layout/header.php'; ?>
     </div>
 
+    <!-- Formulaire de connexion d'un utilisateur déjà enregistré dans la base de données -->
+<!--  - Vérifier que l'adresse mail est au bon format, sinon mettre un message d'erreur
+      - Vérifier que le mot de passe est le bon, sinon mettre un message d'erreur
+      - Vérifier que le mail est bien présent dans la base de données sinon mettre un message d'erreur
+      - Mettre un message spécifique quand un champ est vide
+      - Générer un token CRSF à la connexion -->
+
     <div class="user-login">
         <div class="user-form">
             <div> <img id="profile-picture" src="./images-ressources/user-circle.svg"></div>
