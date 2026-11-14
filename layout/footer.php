@@ -1,6 +1,6 @@
 <nav>
     <ul>
-        <li><a href="index.html">Retour en haut</a></li>
-        <li><a href="legal.html">Mentions légales</a></li>
+        <li><a href="../index.php">Retour en haut</a></li>
+        <li><a href="../mentions-légales.php">Mentions légales</a></li>
     </ul>
 </nav>
