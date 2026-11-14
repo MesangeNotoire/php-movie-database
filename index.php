@@ -50,10 +50,7 @@
 <!-- Paramétrer la recherche en temps réel, par titre de film ou par réalisateur
      - Mettre un filtre sur la barre de recherche -->
 
-    <div id="searchbar">
-        <input type="search" placeholder="Rechercher un super film..." />
-        <img src="./images-ressources/magnifying-glass.svg" alt="clique pour lancer la recherche" id="search" />
-    </div>
+    
 
     <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>

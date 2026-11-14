@@ -1,5 +1,9 @@
 <nav>
     <div id="logo-container"><img id="logo" src="../images-ressources/logo.png" alt="Logo" id="logo"></div>
+    <div id="searchbar">
+        <input type="search" placeholder="Rechercher un super film..." />
+        <img src="./images-ressources/magnifying-glass.svg" alt="clique pour lancer la recherche" id="search" />
+    </div>
     <ul>
         <li><a href="../index.php">Accueil</a></li>
         <li><a href="../categorie-drama.php">Drama</a></li>

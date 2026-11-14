@@ -67,3 +67,22 @@ a{
     margin-left: 1rem;
     cursor: pointer;
 }
+
+#searchbar {
+    display: flex;
+    justify-content: center;
+}
+
+input[type="search"]  {
+        background-color: white;
+        border-color: var(--grape);
+        border-style: double;
+        border-radius: .75rem;
+        width: 20em;
+        height: 2em;
+    }
+
+#search {
+    width: 20px;
+    height: 20px;
+}
