@@ -47,7 +47,8 @@
     </div>
 
 
-<!-- Paramétrer la recherche en temps réel -->
+<!-- Paramétrer la recherche en temps réel, par titre de film ou par réalisateur
+     - Mettre un filtre sur la barre de recherche -->
 
     <div id="searchbar">
         <input type="search" placeholder="Rechercher un super film..." />
