@@ -71,6 +71,7 @@ body {
     border-radius: .75rem;
   }
 
+
   .user-info {
     display: flex;
     flex-direction: column;
