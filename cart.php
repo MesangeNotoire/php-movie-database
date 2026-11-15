@@ -1,3 +1,38 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+    header('Location: user-login.php');
+    exit;
+}
+require_once 'connexion_data_base.php';
+
+if (isset($_POST['movie_id'])) {  // ajouter le film au panier
+
+    $movie_id = (int) $_POST['movie_id'];
+    $user_id = $_SESSION['user_id'];
+    $sql = "INSERT IGNORE INTO cart_items (user_id, movie_id)
+            VALUES (?, ?)";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([$user_id, $movie_id]);
+}
+// récupérer les films du panier
+$sql = "SELECT movies.* FROM movies INNER JOIN cart_items ON movies.id = cart_items.movie_id
+        WHERE cart_items.user_id = ?";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute([$_SESSION['user_id']]);
+
+$films = $stmt->fetchAll(PDO::FETCH_ASSOC);
+// calculer le total des films 
+$sql = "SELECT SUM(movies.price) FROM movies INNER JOIN cart_items ON movies.id = cart_items.movie_id
+WHERE cart_items.user_id = ?";
+$stmt = $pdo->prepare($sql);
+$stmt->execute([$_SESSION['user_id']]);
+$total = $stmt->fetchColumn()
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -21,8 +56,24 @@
     <div id="top-menu">
         <?php include './layout/header.php'; ?>
     </div>
+    <h2>Mon panier</h2>
+    <?php if (!empty($films)) { ?>
+        <?php foreach ($films as $film) { ?>
+            <div class="film-card">
+                <img src="<?php echo htmlspecialchars($film['image']); ?>"
+                    alt="<?php echo htmlspecialchars($film['title']); ?>">
+                <h3><?php echo htmlspecialchars($film['title']); ?></h3>
+                <p><?php echo htmlspecialchars($film['description']); ?></p>
+                <p>Prix : <?php echo htmlspecialchars($film['price']); ?> €</p>
+            </div>
+        <?php } ?>
+        <h3>Total : <?php echo number_format((float)$total, 2); ?> €</h3>
+        <a href="order.php" class="button">Passer commande</a>
+    <?php } else { ?>
+        <p>Votre panier est vide.</p>
+    <?php } ?>
 
-     <div id="bottom-menu">
+    <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>
     </div>
 

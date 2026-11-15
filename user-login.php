@@ -68,14 +68,19 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($user) {
+            if (password_verify($password, $user['password'])) {
+                 session_regenerate_id(true);// // changer l'ancien id de session par un nouveau id de session 
                $_SESSION['user_id'] = $user['id'];
+               $_SESSION['user_name'] = $user['username'];
+               session_write_close();///enregistre et ferme la session 
+    
                 header("Location: user-profile.php");
                 exit();
             } else { echo "Mot de passe incorrect."; }
         } else {
             echo "Email introuvable."; }
     } else {
-        echo "Veuillez remplir tous les champs."; }
+        echo "Veuillez remplir tous les champs."; }}
 ?>
     <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>

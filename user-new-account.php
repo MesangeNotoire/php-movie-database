@@ -1,5 +1,28 @@
 <?php
+session_start();
 require_once 'connexion_data_base.php';
+
+$message = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = trim($_POST['username']);
+    $email = trim($_POST['email']);
+    $password = trim($_POST['password']);
+    $password2 = trim($_POST['password2']);
+    if ($username != "" && $email != "" && $password != "" && $password2 != "") {
+        if ($password == $password2) {
+            $password_hash = password_hash($password, PASSWORD_DEFAULT);
+            $sql = "INSERT INTO users (username, email, password)
+                    VALUES (?, ?, ?)";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([$username, $email, $password_hash]);
+ $_SESSION['user_id'] = $pdo->lastInsertId();
+            header('Location: user-profile.php');// rediriger vers le profil
+            exit;
+        } else {
+            $message = "Les mots de passe ne sont pas identiques."; }
+    } else {
+        $message = "Veuillez remplir tous les champs obligatoires."; }
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -56,31 +79,13 @@ require_once 'connexion_data_base.php';
                     </div>
                     <input type="submit" value="Créer un compte" id="account-creation">
                 </form>
+                 <?php if ($message != "") { ?>
+                    <p><?php echo htmlspecialchars($message); ?></p>
+                <?php } ?>
             </div>
         </div>
     </div>
-    <?php
-if (isset($_POST['username']) && isset($_POST['email']) && isset($_POST['password']) && isset($_POST['password2'])) {
-    $username = trim($_POST['username']);
-    $email = trim($_POST['email']);
-    $password = trim($_POST['password']);
-    $password2 = trim($_POST['password2']);
-
-    if ($username !="" && $email != ""  && $password != "" && $password2 != "") {
-        if ($password == $password2) {
-            $password = password_hash($password, PASSWORD_DEFAULT);
-        $sql = "INSERT INTO users (username,email, password)
-                VALUES (?, ?, ?)";
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([$username,$email, $password]);
-        echo "Compte cree avec succes !";
-          } else {
-            echo "Les mots de passe ne sont pas identiques.";
-        }
-    } else {
-        echo "Veuillez remplir tous les champs obligatoires.";
-    }
-}?>
+   
     <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>
     </div>

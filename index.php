@@ -1,6 +1,8 @@
 <?php
+session_start();
 require_once 'connexion_data_base.php';
-$sql = "SELECT * FROM movies LIMIT 4";
+
+$sql = "SELECT * FROM movies WHERE YEAR(release_date) = 2026  ORDER BY RAND() LIMIT 4";// order by rand pour modifie chaque fois les films 
 $stmt = $pdo->query($sql);
 $films = $stmt->fetchAll(PDO::FETCH_ASSOC);?>
 
@@ -36,26 +38,38 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC);?>
                     <h3> Un clic, un film. </h3>
                 </div>
                 <div id="buttons">
-                    <a href="" class="button">Se connecter</a>
+                    <a href="user-login.php" class="button">Se connecter</a>
                     <a href="" class="button">Rechercher un film</a>
                 </div>
             </div>
         </div>
     </div>
     <div id="films-tendance">
-        <?php foreach ($films as $film) { ?>
-            <div class="film-card">
-                <img
-                    src="<?php echo htmlspecialchars($film['image']); ?>"
-                    alt="<?php echo htmlspecialchars($film['title']); ?>" >
+<h2>Les nouveautés de 2026</h2>
 
-                <h3> <?php echo htmlspecialchars($film['title']); ?></h3>
-                <p>
-                    <?php echo htmlspecialchars($film['description']); ?>
-                </p>
-            </div>
-        <?php } ?>
-    </div>
+<?php foreach ($films as $film) { ?>
+    <div class="film-card">
+        <img
+            src="<?php echo htmlspecialchars($film['image']); ?>"
+            alt="<?php echo htmlspecialchars($film['title']); ?>"  width="120">
+        <h3><?php echo htmlspecialchars($film['title']); ?></h3>
+        <p><?php echo htmlspecialchars($film['description']); ?> </p>
+      <?php if (isset($_SESSION['user_id'])) { ?>
+
+    <form action="cart.php" method="POST">
+        <input type="hidden" name="movie_id"
+               value="<?php echo htmlspecialchars($film['id']); ?>">
+        <button type="submit" class="button" >Ajouter au panier</button>
+    </form>
+
+<?php } else { ?>
+
+    <a href="user-login.php" class="button">
+        Connectez-vous pour ajouter au panier
+    </a>
+
+<?php }}?>
+</div>
 
 <!-- Paramétrer la recherche en temps réel, par titre de film ou par réalisateur
      - Mettre un filtre sur la barre de recherche -->
