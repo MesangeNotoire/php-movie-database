@@ -43,6 +43,36 @@ $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <?php include './layout/header.php'; ?>
     </div>
 
+    <div class="user-profile">
+        <div id="identifiant-user">
+            <!-- Requête PHP identifiant -->
+        </div>
+        <div id="mail-user">
+            <!-- Requête PHP e-mail -->
+        </div>
+        <form>
+            <div class="user-profile-form">
+                <div id="password-user">
+                    <h4 class="user-titles"> Changer de mot de passe</h4>
+                </div>
+                <div id="former-password">
+                    <label for="formerpassword">Mot de passe actuel :</label>
+                    <input type="text" id="formerpassword" name="formerpassword"><br><br>
+                </div>
+                <div id="new-password">
+                    <label for="newpassword">Nouveau mot de passe :</label>
+                    <input type="text" id="newpassword" name="newpassword"><br><br>
+                </div>
+                <div id="new-password-check">
+                    <label for="newpasswordcheck">Vérifier le nouveau mot de passe :</label>
+                    <input type="text" id="newpasswordcheck" name="newpasswordcheck"><br><br>
+                </div>
+                </div>
+                <input type="submit" value="Valider le changement de mot de passe" id="password-change">
+        </form>
+    </div>
+
+
      <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>
     </div>

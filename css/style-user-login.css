@@ -116,31 +116,6 @@ body {
     color: white;
   }
 
-  #se-connecter, #account-creation {
-    display: flex;
-    justify-self: center;
-    margin-top: 1em;
-    background: var(--gold-400);
-    border: 1px solid var(--gold-400);
-    border-radius: 6px;
-    box-shadow: rgba(0, 0, 0, 0.1) 1px 2px 4px;
-    box-sizing: border-box;
-    color: var(--white);
-    cursor: pointer;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 16px;
-    min-height: 40px;
-    outline: 0;
-    padding: 10px 12px;
-  }
-
-  #se-connecter:hover, #account-creation:hover {
-    background-color: white;
-    color: var(--gold);
-  }
-
   #create-account {
     color: white;
   }
