@@ -1,3 +1,23 @@
+<?php
+session_start();
+require_once "connexion_data_base.php";
+if (!isset($_SESSION['user_id'])) {
+    header("Location: user-login.php");
+    exit();
+}
+
+$sql = "SELECT * FROM users WHERE id = ?";
+$stmt = $pdo->prepare($sql);
+$stmt->execute([$_SESSION['user_id']]);
+
+$user = $stmt->fetch(PDO::FETCH_ASSOC);
+// récupérer les commandes de l'utilisateur
+$sql = "SELECT * FROM orders WHERE user_id = ? ORDER BY order_date DESC";
+$stmt = $pdo->prepare($sql);
+$stmt->execute([$_SESSION['user_id']]);
+$orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -23,52 +43,7 @@
         <?php include './layout/header.php'; ?>
     </div>
 
-    <div class="user-titles">
-
-    <h2> Mon profil </h2>
-
-    <h3> Historique des commandes </h3>
-
-
-    <h3> Informations du profil </h3>
-
-    </div>
-
-    <div class="user-profile">
-        <div id="identifiant-user">
-            <!-- Requête PHP identifiant -->
-        </div>
-        <div id="mail-user">
-            <!-- Requête PHP e-mail -->
-        </div>
-        <form>
-            <div class="user-profile-form">
-                <div id="password-user">
-                    <h4 class="user-titles"> Changer de mot de passe</h4>
-                </div>
-                <div id="former-password">
-                    <label for="formerpassword">Mot de passe actuel :</label>
-                    <input type="text" id="formerpassword" name="formerpassword"><br><br>
-                </div>
-                <div id="new-password">
-                    <label for="newpassword">Nouveau mot de passe :</label>
-                    <input type="text" id="newpassword" name="newpassword"><br><br>
-                </div>
-                <div id="new-password-check">
-                    <label for="newpasswordcheck">Vérifier le nouveau mot de passe :</label>
-                    <input type="text" id="newpasswordcheck" name="newpasswordcheck"><br><br>
-                </div>
-                </div>
-                <input type="submit" value="Valider le changement de mot de passe" id="password-change">
-        </form>
-    </div>
-
-
-
-
-
-
-    <div id="bottom-menu">
+     <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>
     </div>
 

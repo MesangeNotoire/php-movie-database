@@ -1,3 +1,29 @@
+<?php
+session_start();
+require_once 'connexion_data_base.php';
+
+$message = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = trim($_POST['username']);
+    $email = trim($_POST['email']);
+    $password = trim($_POST['password']);
+    $password2 = trim($_POST['password2']);
+    if ($username != "" && $email != "" && $password != "" && $password2 != "") {
+        if ($password == $password2) {
+            $password_hash = password_hash($password, PASSWORD_DEFAULT);
+            $sql = "INSERT INTO users (username, email, password)
+                    VALUES (?, ?, ?)";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([$username, $email, $password_hash]);
+ $_SESSION['user_id'] = $pdo->lastInsertId();
+            header('Location: user-profile.php');// rediriger vers le profil
+            exit;
+        } else {
+            $message = "Les mots de passe ne sont pas identiques."; }
+    } else {
+        $message = "Veuillez remplir tous les champs obligatoires."; }
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -34,28 +60,32 @@
         <div class="user-form2">
             <div> <img id="profile-picture" src="./images-ressources/user-circle.svg"></div>
             <div class="user-info">
-                <form action="/action_page.php" method="get">
+                <form action="" method="POST">
                     <div id="identifiant-user">
                         <label for="id">Votre identifiant</label>
-                        <input type="text" id="userid" name="userid"><br><br>
+                        <input type="text" id="username" name="username"><br><br>
                     </div>
                     <div id="mail-user">
                     <label for="fname">Adresse e-mail</label>
-                    <input type="email" id="useremail" name="useremail"><br><br>
+                    <input type="email" id="email" name="email"><br><br>
                     </div>
-                    <div id="password-user">
+                    <div id="password">
                     <label for="password">Mot de passe</label>
-                    <input type="text" id="password" name="password"><br><br>
+                    <input type="password" id="password" name="password"><br><br>
                     </div>
                     <div id="confirmation-password">
                     <label for="checkpassword">Vérifier le mot de passe</label>
-                    <input type="text" id="password2" name="password2"><br><br>
+                    <input type="password" id="password2" name="password2"><br><br>
                     </div>
                     <input type="submit" value="Créer un compte" id="account-creation">
                 </form>
+                 <?php if ($message != "") { ?>
+                    <p><?php echo htmlspecialchars($message); ?></p>
+                <?php } ?>
             </div>
         </div>
     </div>
+   
     <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>
     </div>

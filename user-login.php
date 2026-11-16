@@ -1,3 +1,7 @@
+<?php
+session_start();
+require_once 'connexion_data_base.php';
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -34,14 +38,14 @@
         <div class="user-form">
             <div> <img id="profile-picture" src="./images-ressources/user-circle.svg"></div>
             <div class="user-info">
-                <form action="/action_page.php" method="get">
-                    <div id="identifiant-user">
-                    <label for="fname">Identifiant</label>
-                    <input type="text" id="userid" name="userid"><br><br>
+                <form action="" method="post">
+                    <div id="email">
+                    <label for="fname">Email</label>
+                    <input type="email" id="email" name="email"><br><br>
                     </div>
-                    <div id="password-user">
-                    <label for="userid">Mot de passe</label>
-                    <input type="text" id="password" name="password"><br><br>
+                    <div id="password">
+                    <label for="email">Mot de passe</label>
+                    <input type="password" id="password" name="password"><br><br>
                     </div>
                     <input id="se-connecter" type="submit" value="Se connecter">
                 </form>
@@ -49,6 +53,35 @@
             </div>
         </div>
     </div>
+
+        <?php
+
+if (isset($_POST['email']) && isset($_POST['password'])) {
+    $email = trim($_POST['email']);
+    $password = trim($_POST['password']);
+
+    if ($email != ""  && $password != "") {
+        
+        $sql = "select * from users where email = ? ";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$email]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($user) {
+            if (password_verify($password, $user['password'])) {
+                 session_regenerate_id(true);// // changer l'ancien id de session par un nouveau id de session 
+               $_SESSION['user_id'] = $user['id'];
+               $_SESSION['user_name'] = $user['username'];
+               session_write_close();///enregistre et ferme la session 
+    
+                header("Location: user-profile.php");
+                exit();
+            } else { echo "Mot de passe incorrect."; }
+        } else {
+            echo "Email introuvable."; }
+    } else {
+        echo "Veuillez remplir tous les champs."; }}
+?>
     <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>
     </div>
