@@ -1,3 +1,12 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+require_once './connexion_data_base.php';
+$requete = $pdo->prepare("SELECT * FROM movies WHERE genre_id = 2");
+$requete->execute();
+$films = $requete->fetchAll(PDO::FETCH_ASSOC);
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -22,32 +31,29 @@
         <?php include './layout/header.php'; ?>
     </div>
 
+    <div class="films-container">
+    <?php foreach ($films as $film) { ?>
+        <div class="film-card">
+            <img src="<?= htmlspecialchars($film['image']) ?>"
+                 alt="<?= htmlspecialchars($film['title']) ?>">
+            <h3><?= htmlspecialchars($film['title']) ?></h3>
+         <p><?= htmlspecialchars($film['description']) ?></p>
+            <p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
+            <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p>
+            <?php if (isset($_SESSION['user_id'])) { ?>
+<form action="cart.php" method="POST">
+                        <input type="hidden" name="movie_id"
+                            value="<?php echo htmlspecialchars($film['id']); ?>">
+                        <button type="submit" class="button"> Ajouter au panier </button>
+                    </form>
 
-     <?php
-    $pdo = new PDO(
-        "mysql:host=localhost;dbname=movie_store;charset=utf8mb4",
-        "root",
-        ""
-    );
-    $sql = "SELECT * FROM movies WHERE genre_id = 2";
-    $films = $pdo->query($sql)->fetchAll();
-    ?>
-    <h2>Drames</h2>
-    <h3> Pour des moments riches en émotions. </h3>
-
-    <div class="wrapper">
-        <?php foreach ($films as $film): ?>
-            <div class="card">
-                <div class="affiche-film"><img src="<?= $film['image'] ?>"></div>
-                <div class="information-film">
-                    <p class="titre-film"><?= $film['title'] ?></p>
-                    <div class="prix-film"><?= $film['price'] ?>€</div>
-                </div>
-                <button class="btn" role="button">Ajouter au Panier</button>
-            </div>
-        <?php endforeach; ?>
-    </div>
-
+<?php } else { ?>
+    <p>Vous devez vous connecter pour ajouter un film au panier.</p>
+    <a href="user-login.php" class="button"> Se connecter </a>
+<?php } ?>
+        </div>
+    <?php } ?>
+    
      <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>
     </div>

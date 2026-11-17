@@ -49,7 +49,7 @@ require_once 'connexion_data_base.php';
                     </div>
                     <input id="se-connecter" type="submit" value="Se connecter">
                 </form>
-                <p><a href="./user-new-account.php" id="create-account">Pas encore de compte?</p>
+                <p><a href="./user-new-account.php" id="create-account">Pas encore de compte ? Créer,un compte </p>
             </div>
         </div>
     </div>

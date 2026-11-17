@@ -1,3 +1,12 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+require_once './connexion_data_base.php';
+$requete = $pdo->prepare("SELECT * FROM movies WHERE is_kids = 1");
+$requete->execute();
+$films = $requete->fetchAll(PDO::FETCH_ASSOC);
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -13,7 +22,7 @@
     <link rel="stylesheet" type="text/css" href="./css/style-index.css">
     <link rel="stylesheet" type="text/css" href="../css/style-top-menu.css">
     <link rel="stylesheet" type="text/css" href="../css/style-cards.css">
-
+<link rel="stylesheet" type="text/css" href="./css/style-kids.css">
 
 </head>
 
@@ -21,7 +30,32 @@
     <div id="top-menu">
         <?php include './layout/header.php'; ?>
     </div>
+    <div class="films-container">
+    <?php foreach ($films as $film) { ?>
+        <div class="film-card">
+            <img src="<?= htmlspecialchars($film['image']) ?>"
+                 alt="<?= htmlspecialchars($film['title']) ?>">
+            <h3><?= htmlspecialchars($film['title']) ?></h3>
+         <p><?= htmlspecialchars($film['description']) ?></p>
+            <p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
+            <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p>
+            <?php if (isset($_SESSION['user_id'])) { ?>
+<form action="cart.php" method="POST">
+                        <input type="hidden" name="movie_id"
+                            value="<?php echo htmlspecialchars($film['id']); ?>">
+                        <button type="submit" class="button"> Ajouter au panier </button>
+                    </form>
 
+<?php } else { ?>
+    <p>Vous devez vous connecter pour ajouter un film au panier.</p>
+    <a href="user-login.php" class="button"> Se connecter </a>
+<?php } ?>
+        </div>
+    <?php } ?>
+    
+</div>
+
+</div>
      <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>
     </div>

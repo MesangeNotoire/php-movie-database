@@ -17,7 +17,34 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute([$_SESSION['user_id']]);
 $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+$message = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $old_password = $_POST['old_password'];
+    $new_password = $_POST['new_password'];
+    $confirm_password = $_POST['confirm_password'];
+    // récupérer le mot de passe actuel
+
+    $sql = "SELECT password FROM users WHERE id = ?";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([$_SESSION['user_id']]);
+    $NUser = $stmt->fetch(PDO::FETCH_ASSOC); // $NUser = on doit ajouté une autre variable que User
+
+    if ($NUser && password_verify($old_password, $NUser['password'])) {
+        if ($new_password === $confirm_password) {
+            $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
+
+            $sql = "UPDATE users SET password = ? WHERE id = ?";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                $hashed_password,
+                $_SESSION['user_id']
+            ]);
+            $message = "Votre mot de passe a été modifié avec succès.";
+        }
+    } else { $message = "Les nouveaux mots de passe ne correspondent pas."; }
+} else {$message = "Votre ancien mot de passe est incorrect.";  }
 ?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -32,8 +59,7 @@ $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <title>Mon Profil</title>
     <link rel="stylesheet" type="text/css" href="./css/style-index.css">
     <link rel="stylesheet" type="text/css" href="../css/style-top-menu.css">
-    <link rel="stylesheet" type="text/css" href="../css/style-user-profile.css">
-
+    <link rel="stylesheet" type="text/css" href="../css/style-cards.css">
 
 
 </head>
@@ -42,40 +68,74 @@ $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <div id="top-menu">
         <?php include './layout/header.php'; ?>
     </div>
-
     <div class="user-profile">
-        <div id="identifiant-user">
-            <!-- Requête PHP identifiant -->
-        </div>
-        <div id="mail-user">
-            <!-- Requête PHP e-mail -->
-        </div>
-        <form>
-            <div class="user-profile-form">
-                <div id="password-user">
-                    <h4 class="user-titles"> Changer de mot de passe</h4>
-                </div>
-                <div id="former-password">
-                    <label for="formerpassword">Mot de passe actuel :</label>
-                    <input type="text" id="formerpassword" name="formerpassword"><br><br>
-                </div>
-                <div id="new-password">
-                    <label for="newpassword">Nouveau mot de passe :</label>
-                    <input type="text" id="newpassword" name="newpassword"><br><br>
-                </div>
-                <div id="new-password-check">
-                    <label for="newpasswordcheck">Vérifier le nouveau mot de passe :</label>
-                    <input type="text" id="newpasswordcheck" name="newpasswordcheck"><br><br>
-                </div>
-                </div>
-                <input type="submit" value="Valider le changement de mot de passe" id="password-change">
-        </form>
-    </div>
+        <?php if ($user) { ?>
 
-
-     <div id="bottom-menu">
-        <?php include './layout/footer.php'; ?>
+            <h1>Bienvenue <?php echo htmlspecialchars($user['username']); ?> !</h1>
+        <?php } else { ?>
+            <p>Utilisateur introuvable.</p> <?php } ?>
     </div>
+    <div class="profile-layout">
+
+        <section class="orders-section">
+            <h2>Historique des commandes</h2>
+            <?php if (!empty($orders)) { ?>
+                <?php foreach ($orders as $order) { ?>
+                    <div class="order">
+                        <h3>Commande N° <?php echo $order['id']; ?></h3>
+                        <p>Date : <?php echo date('d/m/Y à H:i', strtotime($order['order_date'])); ?></p>
+                        <p>Total : <?php echo number_format($order['total_amount'], 2); ?> €</p>
+
+                        <h4>Films commandés :</h4>
+                        <?php $sql = "SELECT movies.title, movies.image, order_items.price FROM order_items
+        INNER JOIN movies ON movies.id = order_items.movie_id
+        WHERE order_items.order_id = ?";
+
+                        $stmt = $pdo->prepare($sql);
+                        $stmt->execute([$order['id']]);
+                        $films = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                        ?>
+                        <div class="order-films">
+                            <?php foreach ($films as $film) { ?>
+                                <div class="order-film">
+                                    <img src="<?php echo htmlspecialchars($film['image']); ?>"
+                                        alt="<?php echo htmlspecialchars($film['title']); ?>"
+                                        width="120">
+                                        <div class ="film-details">
+                                    <h4><?php echo htmlspecialchars($film['title']); ?></h4>
+                                    <p>Prix : <?php echo number_format($film['price'], 2); ?> € </p>
+                                </div></div>
+                        </div>
+                    <?php } ?>
+                    </div>
+    </div>
+    <hr>
+<?php } ?>
+<?php } else { ?>
+    <p class="no-orders">Vous n'avez pas encore passé de commande.</p>
+<?php } ?>
+</section>
+<section class="password-section">
+    <h2>Changer mon mot de passe</h2>
+    <p><?php echo htmlspecialchars($message); ?></p>
+    <form method="POST">
+        <label>Ancien mot de passe :</label>
+        <input type="password" name="old_password" required>
+        <label>Nouveau mot de passe :</label>
+        <input type="password" name="new_password" required>
+        <label>Confirmer le nouveau mot de passe :</label>
+        <input type="password" name="confirm_password" required>
+        <button type="submit">Modifier le mot de passe</button>
+    </form>
+    <a href="user-profile.php"></a>
+</section>
+<div class="logout-container">
+    <a href="logout.php" class="logout-button">Déconnexion</a>
+</div>
+
+<div id="bottom-menu">
+    <?php include './layout/footer.php'; ?>
+</div>
 
 </body>
 

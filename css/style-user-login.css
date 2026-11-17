@@ -16,12 +16,14 @@
   --violet-600: #6D28D9;
   --violet-700: #5B21B6;
   --gold-400: #F5B83D;
+  --white: #FFFFFF;
   font-family: 'Montserrat', sans-serif;
   font-family: 'Source Sans 3', sans-serif;
 }
-
 body {
+    margin: 0;
     background-color: var(--lavender-850);
+    font-family: 'Source Sans 3', sans-serif;
 }
 
 .banner {
@@ -30,92 +32,162 @@ body {
 }
  
  
- #logo-container {
+#logo-container {
     margin-right: auto;
-    padding-left: 1rem;
+    padding: 1em;
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    padding: 1em;
-    #logo {
-        width: 6rem;
-        height: 5rem;
-    }
-  }
+}
+
+#logo {
+    width: 6rem;
+    height: 5rem;
+}
 
   .user-login {
+    min-height: 75vh;
     display: flex;
     justify-content: center;
-    margin-top: 3em;
-  }
-
-  .user-form {
-    width: 350px;
-    height: 400px;
-    display: flex;
     align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    border-radius: .75rem;
-    background-color: var(--lavender-600);
-  }
+    padding: 30px 20px;
+    margin-top: 2em;
+    box-sizing: border-box;
+}
 
-  .user-form2 {
+
+.user-form,
+.user-form2 {
     width: 400px;
-    height: 500px;
+    min-height: 450px;
+    height: auto;
+    padding: 30px;
     background-color: var(--lavender-600);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    border-radius: .75rem;
-  }
+    border: 2px solid var(--lavender-400);
+    border-radius: 15px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    transition: 0.3s ease;
+}
+.user-form:hover,
+.user-form2:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+}
 
-
-  .user-info {
+ .user-info {
+    width: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
     align-items: center;
-  }
+}
+.user-info form {
+    width: 100%;
+}
+.user-info form > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+.user-info label {
+    width: 100%;
+    margin: 0;
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+}
+.user-info input[type="text"],
+.user-info input[type="email"],
+.user-info input[type="password"] {
+    width: 100%;
+    height: 42px;
+    padding: 10px 12px;
+    border: 1px solid var(--lavender-300);
+    border-radius: 8px;
+    background-color: var(--lavender-50);
+    color: var(--lavender-900);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+    transition: 0.3s ease;
+}
 
+.user-info input[type="text"]:focus,
+.user-info input[type="email"]:focus,
+.user-info input[type="password"]:focus {
+    border-color: var(--gold-400);
+    box-shadow: 0 0 5px var(--gold-400);
+}
+#se-connecter,
+#account-creation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 45px;
+    margin-top: 20px;
+    padding: 10px 12px;
+    background-color: var(--gold-400);
+    border: 1px solid var(--gold-400);
+    border-radius: 25px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    color: var(--lavender-950);
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    box-sizing: border-box;
+}
+
+#se-connecter:hover,
+#account-creation:hover {
+    background-color: var(--white);
+    border-color: var(--white);
+    color: var(--violet-700);
+    transform: translateY(-2px);
+}
   #profile-picture {
     width: 150px;
     height: 150px;
     padding-bottom: 2em;
   }
 
-  #create-account {
-    cursor:pointer;
-    :hover{
-      text-decoration: underline;
-    }
-  }
+  
+#create-account {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--white);
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+#create-account:hover {
+    color: var(--gold-400);
+    text-decoration: underline;
+}
+.user-info > p {
+    color: var(--gold-400);
+    font-size: 15px;
+    text-align: center;
+    margin-top: 15px;
+}
+.user-info br {
+    display: none;
+}
 
   #identifiant-user, #confirmation-password, #mail-user, #password-user {
     display: flex;
     justify-items: center;
     gap: 1.5em
-  }
-
-
-  #userid, #password, #password2, #useremail {
-    width: 10em;
-    height: 2em;
-    display: flex;
-    align-items: center;
-  
-  }
-
-
-
-  label {
-    font-size: 1em;
-    margin-left: 2em;
-    flex-grow: 1;
-    color: white;
-  }
-
-  #create-account {
-    color: white;
   }

@@ -1,0 +1,89 @@
+body {
+    background-color: #fff8e8;
+    font-family: 'Source Sans 3', sans-serif;
+    margin: 0;
+}
+
+.films-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 30px;
+    align-items: stretch;
+}
+
+.film-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+
+    background-color: white;
+    border: 3px solid #ffd6a5;
+
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.10);
+    transition: transform 0.3s ease;
+    text-align: center;
+}
+
+.film-card:hover {
+    transform: translateY(-8px);
+}
+
+.film-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.film-card h3 {
+    color: #ff7b54;
+    text-align: center;
+    font-size: 21px;
+    padding: 0 10px;
+}
+
+.film-card p {
+    color: #555;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 0 12px;
+}
+
+.film-card p:last-of-type {
+    color: #6a4c93;
+    font-size: 18px;
+    font-weight: bold;
+    padding-bottom: 10px;
+}
+
+.film-card form {
+    width: 100%;
+    margin: auto 0 15px;
+}
+
+.film-card > a.button {
+    margin-top: auto;
+    margin-bottom: 15px;
+}
+.film-card .button {
+    display: block;
+    width: 85%;
+    margin: 10px auto 0;
+    padding: 12px;
+    background-color: #ff9f68;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+    box-sizing: border-box;
+    font-weight: 600;
+}
+.film-card .button:hover {
+    background-color: #6a4c93;
+}

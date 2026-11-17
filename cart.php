@@ -56,8 +56,9 @@ $total = $stmt->fetchColumn()
     <div id="top-menu">
         <?php include './layout/header.php'; ?>
     </div>
-    <h2>Mon panier</h2>
+    <h1>Mon panier</h1>
     <?php if (!empty($films)) { ?>
+    <div class="films-container">
         <?php foreach ($films as $film) { ?>
             <div class="film-card">
                 <img src="<?php echo htmlspecialchars($film['image']); ?>"
@@ -67,7 +68,8 @@ $total = $stmt->fetchColumn()
                 <p>Prix : <?php echo htmlspecialchars($film['price']); ?> €</p>
             </div>
         <?php } ?>
-        <h3>Total : <?php echo number_format((float)$total, 2); ?> €</h3>
+    </div>
+        <h3 class ="total">Total : <?php echo number_format((float)$total, 2); ?> €</h3>
         <a href="order.php" class="button">Passer commande</a>
     <?php } else { ?>
         <p>Votre panier est vide.</p>
