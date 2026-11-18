@@ -1,3 +1,26 @@
+<?php
+session_start();
+require_once 'connexion_data_base.php';
+
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+$film = null;
+if ($id !== false && $id !== null) {
+    $stmt = $pdo->prepare('SELECT m.*, d.name AS director_name, g.name AS genre_name, a.name AS actors_name 
+    FROM movies m 
+    JOIN directors d on d.id = m.director_id
+    JOIN genres g on g.id = m.genre_id 
+    JOIN actors a on a.id = m.genre_id
+    WHERE m.id = :id');
+    $stmt->execute(['id' => $id]);
+    $film = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+}
+
+if (!$film) {
+    http_response_code(404);
+}
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -21,32 +44,36 @@
         <?php include './layout/header.php'; ?>
     </div>
 
+
     <div id="movie-section">
+        <?php if ($film): ?>
         <div id="poster-wrapper">
-            <img id="img1" src="./images-ressources/images.jpeg" />
-        </div>
+        <img src="<?= htmlspecialchars($film['image']) ?>"
+            alt="<?= htmlspecialchars($film['title']) ?>"></div>
         <div class="description">
-            <div id="movie-title"> Klara & The Sun </div>
+            <div id="movie-title"> <?= htmlspecialchars($film['title']) ?> </div>
             <div id="movie-genre">
                 <h2>Genre:</h2>
-                <p>Drama</p>
+                <p><?= htmlspecialchars($film['genre_name']) ?></p>
             </div>
             <div id="movie-director">
                 <h2>Réalisateur:</h2>
-                <p>Taika Waititi</p>
+                <p><a href="realisateur.php?id=<?= (int)$film['director_id'] ?>">
+            <?= htmlspecialchars($film['director_name']) ?></p>
             </div>
             <div id="movie-actors">
                 <h2>Actors:</h2>
-                <p>Jenna Ortega</p>
+                <p><?= htmlspecialchars($film['actors_name']) ?></p>
             </div>
             <div id="movie-synopsis">
                 <h2>Synopsis:</h2>
-                <p>Le résumé ici</p>
+                <p><?= htmlspecialchars($film['description']) ?></p>
             </div>
-            <div class="prix-film"></div>
+            <div class="prix-film"><?= htmlspecialchars($film['price']) ?> €</div>
             <button class="btn" role="button">Ajouter au Panier</button>
         </div>
     </div>
+        <?php endif; ?>
 
 
 

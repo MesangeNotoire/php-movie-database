@@ -99,7 +99,7 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
             <h2>Films</h2>
             <ul>
                 <?php foreach ($allfilms as $film): ?>
-                    <li><a href="film.php?id=<?= (int)$film['id'] ?>"><?= htmlspecialchars($film['title'], ENT_QUOTES, 'UTF-8') ?></a></li>
+                    <li><a href="movie.php?id=<?= (int)$film['id'] ?>"><?= htmlspecialchars($film['title'], ENT_QUOTES, 'UTF-8') ?></a></li>
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>
@@ -108,7 +108,7 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
             <h2>Réalisateurs</h2>
             <ul>
                 <?php foreach ($alldir as $dir): ?>
-                    <li><a href="realisateur.php?id=<?= (int)$dir['id'] ?>"><?= htmlspecialchars($dir['name'], ENT_QUOTES, 'UTF-8') ?></a></li>
+                    <li><a href="director.php?id=<?= (int)$dir['id'] ?>"><?= htmlspecialchars($dir['name'], ENT_QUOTES, 'UTF-8') ?></a></li>
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>
