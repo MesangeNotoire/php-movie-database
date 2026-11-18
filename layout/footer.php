@@ -1,3 +1,5 @@
+<!-- Menu du bas qui est chargé grâce à PHP sur toutes les pages du site-->
+
 <nav>
     <ul>
         <li><a href="../index.php">Retour en haut</a></li>
