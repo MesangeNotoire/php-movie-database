@@ -1,3 +1,40 @@
+<?php
+session_start();
+require_once 'connexion_data_base.php';
+
+// Vérifie que l'ID présent dans l'URL correspond à un ID de la base de données
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+// Par défaut, n'affiche pas de résultat
+$director = null;
+$films = [];
+
+// Si l'ID dans l'URL est valide et non nul
+if ($id !== false && $id !== null) {
+    // Alors je prépare les informations du réalisateur via la base de données
+    $stmt = $pdo->prepare('SELECT * FROM directors WHERE id = :id');
+    $stmt->execute(['id' => $id]);
+    $director = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    // Et je charge les informations de ses différents films
+    if ($director) {
+        $stmtFilms = $pdo->prepare('
+            SELECT *
+            FROM movies
+            WHERE director_id = :id
+            ORDER BY release_date DESC
+        ');
+        $stmtFilms->execute(['id' => $id]);
+        $films = $stmtFilms->fetchAll(PDO::FETCH_ASSOC);
+    }
+}
+
+// Sinon j'affiche une erreur 404
+if (!$director) {
+    http_response_code(404);
+}
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -9,12 +46,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
 
-    <title>[Nom du Réalisateur]</title>
+    <title>Réalisateur</title>
     <link rel="stylesheet" type="text/css" href="./css/style-index.css">
     <link rel="stylesheet" type="text/css" href="../css/style-top-menu.css">
-    <link rel="stylesheet" type="text/css" href="../css/style-cards.css">
-
-
+    <link rel="stylesheet" type="text/css" href="./css/style-movie.css">
 </head>
 
 <body>
@@ -22,10 +57,33 @@
         <?php include './layout/header.php'; ?>
     </div>
 
-     <div id="bottom-menu">
-        <?php include './layout/footer.php'; ?>
+    <div id="director-section">
+        <?php if ($director): ?>
+            <h1><?= htmlspecialchars($director['name'], ENT_QUOTES, 'UTF-8') ?></h1>
+            <h2>Films</h2>
+
+            <?php if (count($films) > 0): ?>
+                <ul>
+                    <?php foreach ($films as $film): ?>
+                        <li>
+                            <a href="movie.php?id=<?= (int) $film['id'] ?>">
+                                <?= htmlspecialchars($film['title'], ENT_QUOTES, 'UTF-8') ?>
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php else: ?>
+                <p>Aucun film trouvé.</p>
+            <?php endif; ?>
+
+        <?php else: ?>
+            <p>Réalisateur introuvable.</p>
+        <?php endif; ?>
     </div>
 
+    <div id="bottom-menu">
+        <?php include './layout/footer.php'; ?>
+    </div>
 </body>
 
 </html>
