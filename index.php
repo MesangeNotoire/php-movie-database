@@ -109,7 +109,7 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
     <?php if (!empty($allfilms) || !empty($alldir)): ?>
         <?php if (!empty($allfilms)): ?>
             <h2 class="title-result">Films</h2>
-            <ul class="list.container">
+            <ul class="list-container">
                 <?php foreach ($allfilms as $film): ?>
                     <li><a href="movie.php?id=<?= (int)$film['id'] ?>"><?= htmlspecialchars($film['title'], ENT_QUOTES, 'UTF-8') ?></a></li>
                 <?php endforeach; ?>
@@ -118,14 +118,14 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
 
         <?php if (!empty($alldir)): ?>
             <h2 class="title-result">Réalisateurs</h2>
-            <ul class="list.container">
+            <ul class="list-container">
                 <?php foreach ($alldir as $dir): ?>
                     <li><a href="director.php?id=<?= (int)$dir['id'] ?>"><?= htmlspecialchars($dir['name'], ENT_QUOTES, 'UTF-8') ?></a></li>
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>
     <?php elseif (isset($_GET['s']) && trim($_GET['s']) !== ''): ?>
-        <h2 class="title-result">Aucun résultat ne correspond à votre recherche</p>
+        <h2 class="title-result">Aucun résultat ne correspond à votre recherche</h2>
     <?php endif; ?>
 
     </div>
