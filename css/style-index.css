@@ -322,3 +322,8 @@ h1 {
     }
 }
 
+.total {
+    text-align: end;
+    padding-right: 2em;
+    color: var(--gold-400);
+}

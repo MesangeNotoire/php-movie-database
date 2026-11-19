@@ -59,21 +59,27 @@ $total = $stmt->fetchColumn()
     <h1>Mon panier</h1>
     <?php if (!empty($films)) { ?>
     <div class="films-container">
-        <?php foreach ($films as $film) { ?>
-            <div class="film-card">
-                <img src="<?php echo htmlspecialchars($film['image']); ?>"
-                    alt="<?php echo htmlspecialchars($film['title']); ?>">
-                <h3><?php echo htmlspecialchars($film['title']); ?></h3>
-                <p><?php echo htmlspecialchars($film['description']); ?></p>
-                <p>Prix : <?php echo htmlspecialchars($film['price']); ?> €</p>
-            </div>
+    <?php foreach ($films as $film) { ?>
+        <div class="film-card">
+            <img src="<?= htmlspecialchars($film['image']) ?>"
+                 alt="<?= htmlspecialchars($film['title']) ?>">
+            <h3><?= htmlspecialchars($film['title']) ?></h3>
+         <p><?php echo htmlspecialchars(mb_strimwidth($film['description'], 0, 120, '...')); ?>
+                    <a href="./movie.php?id=<?= (int)$film['id'] ?>" id="voir-plus"> Voir plus </a></p>
+                    <div id="caractéristiques">
+            <p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
+            <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p> </div>
+        </div>
         <?php } ?>
+    </div>
     </div>
         <h3 class ="total">Total : <?php echo number_format((float)$total, 2); ?> €</h3>
         <a href="order.php" class="button">Passer commande</a>
     <?php } else { ?>
         <p>Votre panier est vide.</p>
     <?php } ?>
+
+</div>
 
     <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>
