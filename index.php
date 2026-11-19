@@ -36,51 +36,16 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
                 <div id="titles">
                     <h2> Movie Database & Co. </h2>
                     <h3> Un clic, un film. </h3>
-                </div>
-                <div id="buttons">
-                    <a href="user-login.php" class="button">Se connecter</a>
-                    <a href="#searchbar" class="button">Rechercher un film</a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div id="films-tendance">
-        <h2>Les nouveautés de 2026</h2>
-        <div class="films-container">
-            <?php foreach ($films as $film) { ?>
-                <div class="film-card">
-                    <img src="<?php echo htmlspecialchars($film['image']); ?>"
-                        alt="<?php echo htmlspecialchars($film['title']); ?>">
-                    <div id="titre"><h3><?php echo htmlspecialchars($film['title']); ?></h3></div>
-                    <p><?php echo htmlspecialchars(mb_strimwidth($film['description'], 0, 110, '...')); ?>
-                    <a href="./movie.php?id=<?= (int)$film['id'] ?>" id="voir-plus"> Voir plus </a></p>
-                    <div id="caractéristiques">
-                      <p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
-                <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p></div>
-
-                <!-- Si l'utilisateur est conecté à sa session, alors le bouton Ajouter au Panier apparaît -->
-
-                <?php if (isset($_SESSION['user_id'])) { ?>
-                    <form action="cart.php" method="POST">
-                        <input type="hidden" name="movie_id"
-                            value="<?php echo htmlspecialchars($film['id']); ?>">
-                        <button type="submit" class="button"> Ajouter au panier </button>
+                      <div id="searchbar">
+                    <form method="GET" action="#searchbar" role="search">
+                        <input type="search" id="barre" name="s" placeholder="Rechercher un film par titre ou réalisateur" value="<?= isset($_GET['s']) ? htmlspecialchars($_GET['s'], ENT_QUOTES, 'UTF-8') : '' ?>">
+                        <button type="submit" class="bouton-loupe" aria-label="Rechercher"><img src="./images-ressources/magnifying-glass.svg" /></button>
                     </form>
-
-                    <!-- Sinon, le bouton 'Se connecter' apparaît à la place -->
-
-                <?php } else { ?>
-                    <p>Vous devez vous connecter pour ajouter un film au panier.</p>
-                    <a href="user-login.php" class="button"> Se connecter </a>
-                <?php } ?>
+                </div>
+                </div>
             </div>
-        <?php } ?>
         </div>
     </div>
-
-    <!-- Paramétrer la recherche en temps réel, par titre de film ou par réalisateur
-     - Mettre un filtre sur la barre de recherche -->
-
     <?php
     $recherche = isset($_GET['s']) ? trim($_GET['s']) : '';
     $allfilms = [];
@@ -98,37 +63,74 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
     }
     ?>
 
-    <div id="searchbar">
-        <form method="GET" action="#searchbar" role="search">
-            <input type="search" id="barre" name="s" placeholder="Rechercher un film par titre ou réalisateur" value="<?= isset($_GET['s']) ? htmlspecialchars($_GET['s'], ENT_QUOTES, 'UTF-8') : '' ?>">
-            <button type="submit" class="bouton-loupe" aria-label="Rechercher"><img src="./images-ressources/magnifying-glass.svg"/></button>
-        </form>
-    </div>
 
-<div id="results">
-    <?php if (!empty($allfilms) || !empty($alldir)): ?>
-        <?php if (!empty($allfilms)): ?>
-            <h2 class="title-result">Films</h2>
-            <ul class="list-container">
-                <?php foreach ($allfilms as $film): ?>
-                    <li><a href="movie.php?id=<?= (int)$film['id'] ?>"><?= htmlspecialchars($film['title'], ENT_QUOTES, 'UTF-8') ?></a></li>
-                <?php endforeach; ?>
-            </ul>
+    <div id="results">
+        <?php if (!empty($allfilms) || !empty($alldir)): ?>
+            <?php if (!empty($allfilms)): ?>
+                <h2 class="title-result">Films</h2>
+                <ul class="list-container">
+                    <?php foreach ($allfilms as $film): ?>
+                        <li><a href="movie.php?id=<?= (int)$film['id'] ?>"><?= htmlspecialchars($film['title'], ENT_QUOTES, 'UTF-8') ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+
+            <?php if (!empty($alldir)): ?>
+                <h2 class="title-result">Réalisateurs</h2>
+                <ul class="list-container">
+                    <?php foreach ($alldir as $dir): ?>
+                        <li><a href="director.php?id=<?= (int)$dir['id'] ?>"><?= htmlspecialchars($dir['name'], ENT_QUOTES, 'UTF-8') ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        <?php elseif (isset($_GET['s']) && trim($_GET['s']) !== ''): ?>
+            <h2 class="title-result">Aucun résultat ne correspond à votre recherche</h2>
         <?php endif; ?>
 
-        <?php if (!empty($alldir)): ?>
-            <h2 class="title-result">Réalisateurs</h2>
-            <ul class="list-container">
-                <?php foreach ($alldir as $dir): ?>
-                    <li><a href="director.php?id=<?= (int)$dir['id'] ?>"><?= htmlspecialchars($dir['name'], ENT_QUOTES, 'UTF-8') ?></a></li>
-                <?php endforeach; ?>
-            </ul>
-        <?php endif; ?>
-    <?php elseif (isset($_GET['s']) && trim($_GET['s']) !== ''): ?>
-        <h2 class="title-result">Aucun résultat ne correspond à votre recherche</h2>
-    <?php endif; ?>
-
     </div>
+    </div>
+    <div id="films-tendance">
+        <h2>Les nouveautés de 2026</h2>
+        <div class="films-container">
+            <?php foreach ($films as $film) { ?>
+                <div class="film-card">
+                    <img src="<?php echo htmlspecialchars($film['image']); ?>"
+                        alt="<?php echo htmlspecialchars($film['title']); ?>">
+                    <div id="titre">
+                        <h3><?php echo htmlspecialchars($film['title']); ?></h3>
+                    </div>
+                    <p><?php echo htmlspecialchars(mb_strimwidth($film['description'], 0, 110, '...')); ?>
+                        <a href="./movie.php?id=<?= (int)$film['id'] ?>" id="voir-plus"> Voir plus </a>
+                    </p>
+                    <div id="caractéristiques">
+                        <p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
+                        <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p>
+                    </div>
+
+                    <!-- Si l'utilisateur est conecté à sa session, alors le bouton Ajouter au Panier apparaît -->
+
+                    <?php if (isset($_SESSION['user_id'])) { ?>
+                        <form action="cart.php" method="POST">
+                            <input type="hidden" name="movie_id"
+                                value="<?php echo htmlspecialchars($film['id']); ?>">
+                            <button type="submit" class="button"> Ajouter au panier </button>
+                        </form>
+
+                        <!-- Sinon, le bouton 'Se connecter' apparaît à la place -->
+
+                    <?php } else { ?>
+                        <p>Vous devez vous connecter pour ajouter un film au panier.</p>
+                        <a href="user-login.php" class="button"> Se connecter </a>
+                    <?php } ?>
+                </div>
+            <?php } ?>
+        </div>
+    </div>
+
+    <!-- Paramétrer la recherche en temps réel, par titre de film ou par réalisateur
+     - Mettre un filtre sur la barre de recherche -->
+
+    
 
 
 
