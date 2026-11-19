@@ -1,3 +1,27 @@
+:root {
+ --lavender-50: #FAF8FF;
+  --lavender-100: #F4F1FA;
+  --lavender-200: #F1ECFB;
+  --lavender-300: #DDD3F2;
+  --lavender-400: #A9A0C2;
+  --lavender-600: #6B6285;
+  --lavender-700: #3A2F57;
+  --lavender-800: #241C38;
+  --lavender-850: #1B1530;
+  --lavender-900: #1A1428;
+  --lavender-950: #0F0B1A;
+   --violet-300: #A78BFA;
+  --violet-400: #8B5CF6;
+  --violet-500: #7C3AED;
+  --violet-600: #6D28D9;
+  --violet-700: #5B21B6;
+  --gold-400: #F5B83D;
+  font-family: 'Montserrat', sans-serif;
+  font-family: 'Source Sans 3', sans-serif;
+  --white: #FFFFFF;
+}
+
+
 body {
     background-color: #fff8e8;
     font-family: 'Source Sans 3', sans-serif;
@@ -53,12 +77,6 @@ body {
     padding: 0 12px;
 }
 
-.film-card p:last-of-type {
-    color: #6a4c93;
-    font-size: 18px;
-    font-weight: bold;
-    padding-bottom: 10px;
-}
 
 .film-card form {
     width: 100%;
@@ -84,6 +102,24 @@ body {
     box-sizing: border-box;
     font-weight: 600;
 }
-.film-card .button:hover {
+.film-card.button:hover {
     background-color: #6a4c93;
+}
+
+#voir-plus-kids {
+    text-decoration: underline;
+    cursor: pointer;
+    color: var(--lavender-700);
+}
+
+#caractéristiques-kids {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    font-size: 1em;
+    font-weight: bold;
+    padding: 5px;
+    >* {
+        color: var(--violet-500)
+    }
 }

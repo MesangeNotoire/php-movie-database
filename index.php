@@ -51,20 +51,30 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
                 <div class="film-card">
                     <img src="<?php echo htmlspecialchars($film['image']); ?>"
                         alt="<?php echo htmlspecialchars($film['title']); ?>">
-                    <h3><?php echo htmlspecialchars($film['title']); ?></h3>
-                    <p><?php echo htmlspecialchars(mb_strimwidth($film['description'], 0, 120, '...')); ?>
-                    <a href="./movie.php?id=<?= (int)$film['id'] ?>"> Voir plus </a></p>
-                    <?php if (isset($_SESSION['user_id'])) { ?>
-                        <form action="cart.php" method="POST">
-                            <input type="hidden" name="movie_id"
-                                value="<?php echo htmlspecialchars($film['id']); ?>">
-                            <button type="submit" class="button"> Ajouter au panier </button>
-                        </form>
-                    <?php } else { ?>
-                        <a href="user-login.php" class="button">Connectez-vous pour ajouter au panier </a>
-                    <?php } ?>
-                </div>
-            <?php } ?>
+                    <div id="titre"><h3><?php echo htmlspecialchars($film['title']); ?></h3></div>
+                    <p><?php echo htmlspecialchars(mb_strimwidth($film['description'], 0, 110, '...')); ?>
+                    <a href="./movie.php?id=<?= (int)$film['id'] ?>" id="voir-plus"> Voir plus </a></p>
+                    <div id="caractéristiques">
+                      <p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
+                <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p></div>
+
+                <!-- Si l'utilisateur est conecté à sa session, alors le bouton Ajouter au Panier apparaît -->
+
+                <?php if (isset($_SESSION['user_id'])) { ?>
+                    <form action="cart.php" method="POST">
+                        <input type="hidden" name="movie_id"
+                            value="<?php echo htmlspecialchars($film['id']); ?>">
+                        <button type="submit" class="button"> Ajouter au panier </button>
+                    </form>
+
+                    <!-- Sinon, le bouton 'Se connecter' apparaît à la place -->
+
+                <?php } else { ?>
+                    <p>Vous devez vous connecter pour ajouter un film au panier.</p>
+                    <a href="user-login.php" class="button"> Se connecter </a>
+                <?php } ?>
+            </div>
+        <?php } ?>
         </div>
     </div>
 

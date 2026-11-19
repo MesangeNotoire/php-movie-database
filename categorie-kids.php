@@ -36,10 +36,11 @@ $films = $requete->fetchAll(PDO::FETCH_ASSOC);
             <img src="<?= htmlspecialchars($film['image']) ?>"
                  alt="<?= htmlspecialchars($film['title']) ?>">
             <h3><?= htmlspecialchars($film['title']) ?></h3>
-         <p><?php echo htmlspecialchars(mb_strimwidth($film['description'], 0, 120, '...')); ?>
-                    <a href="./movie.php?id=<?= (int)$film['id'] ?>"> Voir plus </a></p>
-            <p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
-            <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p>
+         <p><?php echo htmlspecialchars(mb_strimwidth($film['description'], 0, 110, '...')); ?>
+                    <a href="./movie.php?id=<?= (int)$film['id'] ?>" id="voir-plus-kids"> Voir plus </a></p>
+            
+            <div id="caractéristiques-kids"><p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
+            <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p> </div>
             <?php if (isset($_SESSION['user_id'])) { ?>
 <form action="cart.php" method="POST">
                         <input type="hidden" name="movie_id"

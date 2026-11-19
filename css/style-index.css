@@ -24,6 +24,7 @@
 body *{
     box-sizing: border-box;
     margin: 0;
+    text-wrap: pretty;
 }
 
 body {
@@ -141,7 +142,10 @@ h1 {
     color: var(--gold-400);
     font-size: 1.3em;
     text-align: center;
+    height: 2.6em;
 }
+
+
 .film-card p {
     color: var(--lavender-200);
     font-size: 0.95em;
@@ -166,9 +170,9 @@ h1 {
     justify-content: center;
     align-items: center;
     width: 100%;
-    min-height: 45px;
-    padding: 10px;
-    margin-top: auto;
+    min-height: 35px;
+    padding: 5px;
+    margin-top: 1em;
     background-color: var(--gold-400);
     color: var(--lavender-900);
     border: 1px solid var(--gold-400);
@@ -290,3 +294,23 @@ h1 {
             break-inside: avoid;
             margin-bottom: 5px;
         }
+
+#voir-plus {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+
+
+#caractéristiques {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    font-size: 1em;
+    font-weight: bold;
+    padding: 5px;
+    >* {
+        color: var(--gold-400);
+    }
+}
+

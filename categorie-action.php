@@ -23,12 +23,12 @@ $films = $requete->fetchAll(PDO::FETCH_ASSOC);
     <title>Action</title>
     <link rel="stylesheet" type="text/css" href="./css/style-index.css">
     <link rel="stylesheet" type="text/css" href="../css/style-top-menu.css">
-    <link rel="stylesheet" type="text/css" href="../css/style-cards.css">
 
 
 </head>
 
 <!-- Répartis ensuite les informations demandées aux balises HTML sélectionnées  -->
+
 <body>
     <div id="top-menu">
         <?php include './layout/header.php'; ?>
@@ -39,11 +39,13 @@ $films = $requete->fetchAll(PDO::FETCH_ASSOC);
             <div class="film-card">
                 <img src="<?= htmlspecialchars($film['image']) ?>"
                     alt="<?= htmlspecialchars($film['title']) ?>">
-                <h3><?= htmlspecialchars($film['title']) ?></h3>
+                <h3 id="titre"><?= htmlspecialchars($film['title']) ?></h3>
                 <p><?php echo htmlspecialchars(mb_strimwidth($film['description'], 0, 120, '...')); ?>
-                    <a href="./movie.php?id=<?= (int)$film['id'] ?>"> Voir plus </a></p>
+                    <a href="./movie.php?id=<?= (int)$film['id'] ?>" id="voir-plus"> Voir plus </a>
+                </p>
+                <div id="caractéristiques">
                 <p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
-                <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p>
+                <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p> </div>
 
                 <!-- Si l'utilisateur est conecté à sa session, alors le bouton Ajouter au Panier apparaît -->
 
@@ -62,10 +64,11 @@ $films = $requete->fetchAll(PDO::FETCH_ASSOC);
                 <?php } ?>
             </div>
         <?php } ?>
+    </div>
 
-        <div id="bottom-menu">
-            <?php include './layout/footer.php'; ?>
-        </div>
+    <div id="bottom-menu">
+        <?php include './layout/footer.php'; ?>
+    </div>
 
 </body>
 
