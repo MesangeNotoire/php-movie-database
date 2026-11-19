@@ -46,7 +46,7 @@ $films = $requete->fetchAll(PDO::FETCH_ASSOC);
                 <div id="caractéristiques">
                 <p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
                 <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p> </div>
-
+    <a href="./movie.php?id=<?= (int)$film['id'] ?>" class="button"> Voir le film</a>
                 <!-- Si l'utilisateur est conecté à sa session, alors le bouton Ajouter au Panier apparaît -->
 
                 <?php if (isset($_SESSION['user_id'])) { ?>

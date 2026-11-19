@@ -7,7 +7,37 @@ if (!isset($_SESSION['user_id'])) {
 }
 require_once 'connexion_data_base.php';
 
-if (isset($_POST['movie_id'])) {  // ajouter le film au panier
+if (isset($_POST['remove_movie'])) { // supp le film du panier
+    $movie_id = filter_input(INPUT_POST, 'movie_id', FILTER_VALIDATE_INT);
+    if ($movie_id) {
+        $sql = "DELETE FROM cart_items WHERE user_id = ? AND movie_id = ?";
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$_SESSION['user_id'], $movie_id]);
+    }
+    header('Location: cart.php');
+    exit;
+}
+
+if (isset($_GET['add'])) { // ajouter le film de la page de movies 
+    $movie_id = filter_input(INPUT_GET, 'add', FILTER_VALIDATE_INT);
+    if ($movie_id) {
+        $user_id = $_SESSION['user_id'];
+        $sql = " INSERT IGNORE INTO cart_items (user_id, movie_id)
+    SELECT ?, m.id FROM movies m WHERE m.id = ?
+    AND NOT EXISTS ( SELECT 1 FROM order_items oi INNER JOIN orders o ON o.id = oi.order_id
+        WHERE oi.movie_id = m.id AND o.user_id = ? AND o.status = 'completed'
+    )
+";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute([$user_id, $movie_id, $user_id]);
+    }
+    header('Location: cart.php');
+    exit;
+}
+
+if (isset($_POST['movie_id'])) {  // ajouter le film au panier 
 
     $movie_id = (int) $_POST['movie_id'];
     $user_id = $_SESSION['user_id'];
@@ -70,6 +100,11 @@ $total = $stmt->fetchColumn()
                     <div id="caractéristiques">
                         <p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
                         <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p>
+                        <form method="POST">
+                            <input type="hidden" name="movie_id" value="<?= (int)$film['id'] ?>">
+                            <button type="submit"   name="remove_movie" class="button">   Supprimer
+                            </button>
+                        </form>
                     </div>
                 </div>
             <?php } ?>
@@ -79,14 +114,14 @@ $total = $stmt->fetchColumn()
         <a href="order.php" class="button">Passer commande</a>
     <?php } else { ?>
         <h3 class="empty-cart">Votre panier est vide.</h3>
-        <?php } ?>
+    <?php } ?>
 
-        </div>
-</div>
+    </div>
+    </div>
 
-        <div id="bottom-menu">
-            <?php include './layout/footer.php'; ?>
-        </div>
+    <div id="bottom-menu">
+        <?php include './layout/footer.php'; ?>
+    </div>
 
 </body>
 

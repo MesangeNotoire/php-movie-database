@@ -36,12 +36,12 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
                 <div id="titles">
                     <h2> Movie Database & Co. </h2>
                     <h3> Un clic, un film. </h3>
-                      <div id="searchbar">
-                    <form method="GET" action="#searchbar" role="search">
-                        <input type="search" id="barre" name="s" placeholder="Rechercher un film par titre ou réalisateur" value="<?= isset($_GET['s']) ? htmlspecialchars($_GET['s'], ENT_QUOTES, 'UTF-8') : '' ?>">
-                        <button type="submit" class="bouton-loupe" aria-label="Rechercher"><img src="./images-ressources/magnifying-glass.svg" /></button>
-                    </form>
-                </div>
+                    <div id="searchbar">
+                        <form method="GET" action="#searchbar" role="search">
+                            <input type="search" id="barre" name="s" placeholder="Rechercher un film par titre ou réalisateur" value="<?= isset($_GET['s']) ? htmlspecialchars($_GET['s'], ENT_QUOTES, 'UTF-8') : '' ?>">
+                            <button type="submit" class="bouton-loupe" aria-label="Rechercher"><img src="./images-ressources/magnifying-glass.svg" /></button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
@@ -50,6 +50,7 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
     $recherche = isset($_GET['s']) ? trim($_GET['s']) : '';
     $allfilms = [];
     $alldir = [];
+    $allact = [];
 
     if ($recherche !== '') {
 
@@ -60,12 +61,16 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
         $stmtDir = $pdo->prepare('SELECT * FROM directors WHERE `name` LIKE :recherche ORDER BY id ASC');
         $stmtDir->execute(['recherche' => '%' . $recherche . '%']);
         $alldir = $stmtDir->fetchAll(PDO::FETCH_ASSOC);
+
+        $stmtDir = $pdo->prepare('SELECT * FROM actors WHERE `name` LIKE :recherche ORDER BY id ASC');
+        $stmtDir->execute(['recherche' => '%' . $recherche . '%']);
+        $allact = $stmtDir->fetchAll(PDO::FETCH_ASSOC);
     }
     ?>
 
 
     <div id="results">
-        <?php if (!empty($allfilms) || !empty($alldir)): ?>
+        <?php if (!empty($allfilms) || !empty($alldir) || !empty($allact)): ?>
             <?php if (!empty($allfilms)): ?>
                 <h2 class="title-result">Films</h2>
                 <ul class="list-container">
@@ -80,6 +85,14 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
                 <ul class="list-container">
                     <?php foreach ($alldir as $dir): ?>
                         <li><a href="director.php?id=<?= (int)$dir['id'] ?>"><?= htmlspecialchars($dir['name'], ENT_QUOTES, 'UTF-8') ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+            <?php if (!empty($allact)): ?>
+                <h2 class="title-result">Acteurs</h2>
+                <ul class="list-container">
+                    <?php foreach ($allact as $act): ?>
+                        <li><a href="actor.php?id=<?= (int)$act['id'] ?>"><?= htmlspecialchars($act['name'], ENT_QUOTES, 'UTF-8') ?></a></li>
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
@@ -106,7 +119,9 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
                         <p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
                         <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p>
                     </div>
-
+                    <a href="./movie.php?id=<?= (int)$film['id'] ?>" class="button">
+                        Voir le film
+                    </a>
                     <!-- Si l'utilisateur est conecté à sa session, alors le bouton Ajouter au Panier apparaît -->
 
                     <?php if (isset($_SESSION['user_id'])) { ?>
@@ -130,7 +145,7 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
     <!-- Paramétrer la recherche en temps réel, par titre de film ou par réalisateur
      - Mettre un filtre sur la barre de recherche -->
 
-    
+
 
 
 

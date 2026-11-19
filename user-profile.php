@@ -6,6 +6,7 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
+
 $sql = "SELECT * FROM users WHERE id = ?";
 $stmt = $pdo->prepare($sql);
 $stmt->execute([$_SESSION['user_id']]);
@@ -75,6 +76,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php } else { ?>
             <p>Utilisateur introuvable.</p> <?php } ?>
     </div>
+   <?php if (isset($_GET['deja_achete'])) {
+    echo '<p class="error-message">  Vous avez déjà acheté : ' . htmlspecialchars($_GET['deja_achete']) .'. Ce film ne sera pas commandé une deuxième fois.
+        Les autres films ont été commandés avec succès ! </p>';} ?>
     <div class="profile-layout">
 
         <section class="orders-section">

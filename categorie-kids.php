@@ -41,6 +41,7 @@ $films = $requete->fetchAll(PDO::FETCH_ASSOC);
             
             <div id="caractéristiques-kids"><p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
             <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p> </div>
+            <a href="./movie.php?id=<?= (int)$film['id'] ?>" class="button"> Voir le film</a>
             <?php if (isset($_SESSION['user_id'])) { ?>
 <form action="cart.php" method="POST">
                         <input type="hidden" name="movie_id"

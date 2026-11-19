@@ -80,7 +80,10 @@ if (!$director) {
             <p>Réalisateur introuvable.</p>
         <?php endif; ?>
     </div>
+<img src="<?= htmlspecialchars($director['photo']) ?>"
+     alt="<?= htmlspecialchars($director['name']) ?>">
 
+<p><?= htmlspecialchars($director['description']) ?></p>
     <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>
     </div>

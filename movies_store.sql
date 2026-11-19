@@ -1,50 +1,111 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.3
+-- https://www.phpmyadmin.net/
+--
+-- Hôte : 127.0.0.1
+-- Généré le : jeu. 19 nov. 2026 à 20:57
+-- Version du serveur : 10.11.16-MariaDB
+-- Version de PHP : 8.5.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
 
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Base de données : `movies_store`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `actors`
+--
+
 CREATE TABLE `actors` (
   `id` int(11) NOT NULL,
-  `name` varchar(150) NOT NULL
+  `name` varchar(150) NOT NULL,
+  `photo` varchar(255) DEFAULT NULL,
+  `description` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Déchargement des données de la table `actors`
+--
 
-INSERT INTO `actors` (`id`, `name`) VALUES
-(1, 'Christian Bale'),
-(2, 'Heath Ledger'),
-(3, 'Leonardo DiCaprio'),
-(4, 'Tom Hardy'),
-(5, 'Charlize Theron'),
-(6, 'Keanu Reeves'),
-(7, 'Michael Nyqvist'),
-(8, 'Russell Crowe'),
-(9, 'Joaquin Phoenix'),
-(10, 'Robert Downey Jr.'),
-(11, 'Chris Evans'),
-(12, 'Tom Cruise'),
-(13, 'Henry Cavill'),
-(14, 'Laurence Fishburne'),
-(15, 'Miles Teller'),
-(16, 'Chadwick Boseman'),
-(17, 'Michael B. Jordan'),
-(18, 'Tim Robbins'),
-(19, 'Morgan Freeman'),
-(20, 'Tom Hanks'),
-(21, 'Robin Wright'),
-(22, 'Marlon Brando'),
-(23, 'Al Pacino'),
-(24, 'Michael Clarke Duncan'),
-(25, 'Kate Winslet'),
-(26, 'Jennifer Connelly'),
-(27, 'Will Smith'),
-(28, 'Jaden Smith'),
-(29, 'J.K. Simmons'),
-(30, 'Robert De Niro'),
-(31, 'Jesse Eisenberg'),
-(32, 'Andrew Garfield');
+INSERT INTO `actors` (`id`, `name`, `photo`, `description`) VALUES
+(1, 'Christian Bale', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaaIiLmoi05p37YERqTnbpMP7QKCIZe4biek6v_NSOiQ&s=10', 'British actor best known for playing Batman in The Dark Knight trilogy.'),
+(2, 'Heath Ledger', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOb3R84go23wdqWIsVpTp2kyu05rgeL9HqxoMg2wDxcA&s=10', 'Australian actor famous for his unforgettable performance as the Joker in The Dark Knight.'),
+(3, 'Leonardo DiCaprio', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb3EMDP0ehHJH84X4Y5kTKh5tTGqZq4-UJVMtR89s9Ww&s=10', 'American actor known for Titanic, Inception, The Revenant and The Wolf of Wall Street.'),
+(4, 'Tom Hardy', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgVbdccvrL_FMzquzNs_P0Iy88PwMWC1UGadl7uUGyDw&s=10', 'English actor known for Mad Max: Fury Road, Venom and The Dark Knight Rises.'),
+(5, 'Charlize Theron', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoB8tWnQxdyqqLkwqacudYJ4Q6clKQQmadzKWbsVg01g&s', 'South African-American actress known for Mad Max: Fury Road and Atomic Blonde.'),
+(6, 'Keanu Reeves', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCLRbGIShXKRccdGH7kBH_anRvJiUB7C3oaLPMnWDrHQ&s=10', 'Canadian actor famous for The Matrix and the John Wick film series.'),
+(7, 'Michael Nyqvist', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHVSFeZbbL9JVGcZl7komKyh_ULUL9SSqx2LIZXhql2A&s=10', 'Swedish actor known for the original Millennium film series and Mission: Impossible – Ghost Protocol.'),
+(8, 'Russell Crowe', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcZvPlyZ_XFKJ_OWRGTIsA4n9sm2of3-I6NyfrN27HNw&s=10', 'New Zealand-born actor known for Gladiator, A Beautiful Mind and Robin Hood.'),
+(9, 'Joaquin Phoenix', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTTYWeclqZjBqkQzQoR_5OOb8JUbML62-Fz1DS0MhJcw&s', 'American actor known for Joker, Gladiator and Walk the Line.'),
+(10, 'Robert Downey Jr.', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEZfp0WNL6jMZisz4LXfVXu8z2IuPM33JaqI5VLYZTRQ&s=10', 'American actor famous for playing Tony Stark in the Marvel Cinematic Universe.'),
+(11, 'Chris Evans', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbGHnZ0VRFuLCr92dUa0EQ0IdbWna0uXooDJhdKHNqFw&s=10', 'American actor best known for portraying Captain America in Marvel films.'),
+(12, 'Tom Cruise', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2zkSPYrERbs3wUkpGfqVY3cnKQw0PrjkJ1w62EOCnJA&s=10', 'American actor and producer famous for the Mission: Impossible and Top Gun franchises.'),
+(13, 'Henry Cavill', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8J3xpsEtXdVwn2hfKGfCDrcAygl_Av3GezRWwBGrzlw&s=10', 'British actor known for playing Superman and starring in The Witcher.'),
+(14, 'Laurence Fishburne', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCwdP7PqFLnFZvbtS2iaI3VciDlcYiCIPSU0m_rkQ1mQ&s=10', 'American actor known for playing Morpheus in The Matrix trilogy.'),
+(15, 'Miles Teller', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTi-SKvbg0J5CQuJh1S9dVlMSvRL0dDxyzAJeWUa-OxPg&s', 'American actor known for Whiplash, Divergent and Top Gun: Maverick.'),
+(16, 'Chadwick Boseman', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3ijYPXT5Q-Jwnqapigh9un6m-zJ2aXoGiZOZVwpKqeQ&s=10', 'American actor remembered for playing Black Panther in the Marvel Cinematic Universe.'),
+(17, 'Michael B. Jordan', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpQ90ciKQoDjvSf3tAMcYTRPjQduuubr-sbB8n_grqGg&s=10', 'American actor known for Creed, Black Panther and Fruitvale Station.'),
+(18, 'Tim Robbins', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQk6Hk48g7yVxODcqPoxrBqGVAAMLLvOmrPhgkfo7T7Bw&s=10', 'American actor known for The Shawshank Redemption and Mystic River.'),
+(19, 'Morgan Freeman', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8Ve__mkMnsc5OzpCTLt6XehHLx-7-lpwZ0kvcRdyJfQ&s=10', 'American actor known for The Shawshank Redemption, Se7en and Million Dollar Baby.'),
+(20, 'Tom Hanks', 'https://commons.wikimedia.org/wiki/Special:FilePath/Tom_Hanks_face.jpg', 'American actor and filmmaker, famous for Forrest Gump, Cast Away and Saving Private Ryan.'),
+(21, 'Robin Wright', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKMGGtO7RoD7koEsvbuAeAPcM7bsUNrWobp1NIEDP_PA&s=10', 'American actress known for Forrest Gump, Wonder Woman and House of Cards.'),
+(22, 'Marlon Brando', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOkAYdIo-Js3HlYhxISHe9A-oqfC1ZNHlg1IErohWxLQ&s=10', 'Legendary American actor known for The Godfather and A Streetcar Named Desire.'),
+(23, 'Al Pacino', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7aKn4aUAyALAnsqBGhJn8JrtsRr0oJTv5UUAkvsT0iA&s=10', 'American actor famous for The Godfather trilogy, Scarface and Heat.'),
+(24, 'Michael Clarke Duncan', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZGxcTajC3253B2UhJbYzjDIa8YOmJkDUIG8U7h0eStA&s', 'American actor remembered for his role as John Coffey in The Green Mile.'),
+(25, 'Kate Winslet', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMdSM57LEYv-aXUqHw_rVR6nb7RMRl2ejvSwaj_kS_SA&s=10', 'English actress known for Titanic, The Reader and Eternal Sunshine of the Spotless Mind.'),
+(26, 'Jennifer Connelly', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvDg_wt3gztCTysEn06JJuDNQObtZsyOKZZXKxu3iCdA&s=10', 'American actress known for A Beautiful Mind, Requiem for a Dream and Top Gun: Maverick.'),
+(27, 'Will Smith', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQv1NeQkTw9yYbiDpzrzR9pWkSVRFBvkjoBBY8pNrZXNQ&s=10', 'American actor and producer known for Men in Black, The Pursuit of Happyness and I Am Legend.'),
+(28, 'Jaden Smith', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8KbHFewU0El8oA1d0ogvqWTiq0HUj7_qSC8SXsZu_0A&s=10', 'American actor and musician known for The Pursuit of Happyness and The Karate Kid.'),
+(29, 'J.K. Simmons', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS33jZjlVb5B-JxL2xWGLW1_zwq4wII-DxA6TD52Gf7oA&s=10', 'American actor known for Whiplash, Spider-Man and the television series Oz.'),
+(30, 'Robert De Niro', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlMz7dNSZTaH_9KRZ2nrGbKEXcNDEhT4zDkfNOI4wVTQ&s=10', 'Legendary American actor known for Taxi Driver, The Godfather Part II and Goodfellas.'),
+(31, 'Jesse Eisenberg', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIHls19EUO5lX6YmDpJdYkUuE_e5NKaLSZFolrJAs7gQ&s=10', 'American actor known for The Social Network, Zombieland and Now You See Me.'),
+(32, 'Andrew Garfield', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTO-CIj_TCgctHF286-A2aVnNG2gcPEnGlgXVVz1OlaDw&s=10', 'British-American actor known for The Amazing Spider-Man, Hacksaw Ridge and Tick, Tick... Boom!'),
+(33, 'Tim Allen', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSk82YTbXk_PgAonM0wecZzGkJJ26sXSaDCnDoJIuzt5Q&s=10', 'American actor and voice actor, known for Toy Story.'),
+(34, 'Albert Brooks', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6Bl3CKHdcd7ytMUOXPzxNDoXUWUTi5Ps9vSij312XLA&s=10', 'American actor and voice actor, known for Finding Nemo.'),
+(35, 'Ellen DeGeneres', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSdSJ89-MNjjOnhN8c8lHlhzk6IHyjdGrhX-Sz38rxow&s=10', 'American comedian and actress, voice of Dory in Finding Nemo.'),
+(36, 'Matthew Broderick', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaPF_DaW4Olepii1Hx8q6lN8LUnfcRYRTFFFlUjit2rQ&s=10', 'American actor, voice of Simba in The Lion King.'),
+(37, 'James Earl Jones', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5zRGAXu5bGQ1Qtmv5Kll20H_yVSoxrYzC3Rcg6wUIag&s=10', 'American actor, voice of Mufasa in The Lion King.'),
+(38, 'Kristen Bell', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL2tI2EWK1MSOlUM6vv9k-z7_ximlAI1yOZ40pBP9UjA&s', 'American actress, voice of Anna in Frozen.'),
+(39, 'Idina Menzel', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCV4PzENPSNP4mTyyqBLE2PXjouGs8PurZSKypmGfV2Q&s=10', 'American actress and singer, voice of Elsa in Frozen.'),
+(40, 'Mike Myers', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxjLDqQpV4Ub1xeEYEJMbD2KyFKSk-bm6rytBKQGqbPw&s=10', 'Canadian actor, voice of Shrek.'),
+(41, 'Eddie Murphy', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_rYocNcIIYb5prBd7aaZNbz2MGr2VSBelSvbNe5ryzg&s=10', 'American actor and comedian, voice of Donkey in Shrek.'),
+(42, 'Anthony Gonzalez', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXjcxtqHhKhWvKHN_B6yZ0hb2Xq_OchliM7MiScUvpsw&s=10', 'American actor, voice of Miguel in Coco.'),
+(43, 'Gael García Bernal', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiABX_xdR6eEsrnSDBLuHP3dTRLarbEf9voIz4ofGkhw&s=10', 'Mexican actor, voice of Hector in Coco.'),
+(44, 'John Goodman', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSf9v8718YhKd--Zg4H4tbuCV2llRAARKBN5UJtX_4i0g&s=10', 'American actor, voice of Sulley in Monsters Inc.'),
+(45, 'Billy Crystal', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwC7uo7ETKtTCM6W50W0K6WYyqZSgXqRWnpfPKYBSEiQ&s=10', 'American actor and comedian, voice of Mike in Monsters Inc.'),
+(46, 'Amy Poehler', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUFvRFfbZDJD9y4XHr4QdBXvQHtmHIKdqCFcnOfNshbw&s=10', 'American actress, voice of Joy in Inside Out.'),
+(47, 'Phyllis Smith', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReitmDNx_94_RNGVyT3SyePFfLFHErKZaql15WucNbyQ&s=10', 'American actress, voice of Sadness in Inside Out.'),
+(48, 'Ed Asner', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSNwTaIzAOFvGt2BKudBtWOS3QEpeUD5ZfU9u_vnnD7g&s=10', 'American actor, voice of Carl in Up.'),
+(49, 'Christopher Plummer', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-8mWK47xkJYoOrXTo8KAIbRnGMQJzy33BPNX8TQ5goA&s=10', 'Canadian actor, voice of Charles Muntz in Up.'),
+(50, 'Patton Oswalt', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSImDtD5YCp4tw0NUOaIwockpzsCy6cRRMLu4VeZx1fXA&s=10', 'American actor and comedian, voice of Remy in Ratatouille.'),
+(51, 'Ian Holm', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcYbaom30kkV4Wk7ccl-QEWkLXrQAYLk7ugr2tTODetw&s=10', 'British actor, voice of Skinner in Ratatouille.'),
+(52, 'Ginnifer Goodwin', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5bOlmFF_3pT_PYSnb447IP-8E4YvDqTwJVSFunRbgZg&s=10', 'American actress, voice of Judy Hopps in Zootopia.'),
+(53, 'Jason Bateman', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpv2qQlKbyAtv53IVjtxP40MGe4WtztsF7u5cE5edt8g&s=10', 'American actor, voice of Nick Wilde in Zootopia.'),
+(54, 'Auliʻi Cravalho', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQauZWBjaVQTObl8_zEMNxVXJnYy_oyxRAztIF89a1xA&s=10', 'American actress, voice of Moana.'),
+(55, 'Dwayne Johnson', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1m8U8KMRZpPrs1SSaDCGwJAobKnT7ZtwzYGv9xqBIfg&s', 'American actor, voice of Maui in Moana.'),
+(64, 'Matt Damon', 'https://commons.wikimedia.org/wiki/Special:FilePath/Matt_Damon.jpg', 'American actor, screenwriter and producer, known for Good Will Hunting, The Martian and the Jason Bourne films.'),
+(65, 'Tom Holland', 'https://commons.wikimedia.org/wiki/Special:FilePath/TomHolland-byPhilipRomano.jpg', 'British actor known for playing Spider-Man in the Marvel Cinematic Universe and starring in Uncharted.'),
+(66, 'Chris Pratt', 'https://commons.wikimedia.org/wiki/Special:FilePath/Chris_Pratt_2018.jpg', 'American actor known for Guardians of the Galaxy, Jurassic World and voicing Mario.'),
+(67, 'Jaafar Jackson', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXeinWnf71RcO73thyxK1SAtQ5qc0xc5qpQgx5nc5WFw&s=10', 'American actor, singer and dancer, known for portraying Michael Jackson in the biographical film Michael.'),
+(68, 'Ryan Gosling', 'https://commons.wikimedia.org/wiki/Special:FilePath/Ryan-Thomas-Gosling.jpg', 'Canadian actor known for La La Land, Barbie, Drive and The Notebook.'),
+(69, 'Meryl Streep', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxfAITVYpBywtz1LMtwPkz9M9oqfY9o6RBC5Li_lx6VQ&s=10', 'American actress known for The Devil Wears Prada, Mamma Mia! and Sophies Choice.');
 
+-- --------------------------------------------------------
 
+--
+-- Structure de la table `cart_items`
+--
 
 CREATE TABLE `cart_items` (
   `id` int(11) NOT NULL,
@@ -53,60 +114,76 @@ CREATE TABLE `cart_items` (
   `added_at` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- --------------------------------------------------------
 
+--
+-- Structure de la table `directors`
+--
 
 CREATE TABLE `directors` (
   `id` int(11) NOT NULL,
-  `name` varchar(150) NOT NULL
+  `name` varchar(150) NOT NULL,
+  `photo` varchar(255) DEFAULT NULL,
+  `description` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Déchargement des données de la table `directors`
+--
 
-INSERT INTO `directors` (`id`, `name`) VALUES
-(1, 'Christopher Nolan'),
-(2, 'George Miller'),
-(3, 'Chad Stahelski'),
-(4, 'Ridley Scott'),
-(5, 'Joss Whedon'),
-(6, 'Christopher McQuarrie'),
-(7, 'Lana Wachowski'),
-(8, 'Lilly Wachowski'),
-(9, 'Joseph Kosinski'),
-(10, 'Ryan Coogler'),
-(11, 'Frank Darabont'),
-(12, 'Robert Zemeckis'),
-(13, 'Francis Ford Coppola'),
-(14, 'James Cameron'),
-(15, 'Ron Howard'),
-(16, 'Gabriele Muccino'),
-(17, 'Damien Chazelle'),
-(18, 'Todd Phillips'),
-(19, 'David Fincher'),
-(20, 'John Lasseter'),
-(21, 'Andrew Stanton'),
-(22, 'Roger Allers'),
-(23, 'Chris Buck'),
-(24, 'Vicky Jenson'),
-(25, 'Lee Unkrich'),
-(26, 'Pete Docter'),
-(27, 'Brad Bird'),
-(28, 'Bob Peterson'),
-(29, 'Rich Moore'),
-(30, 'Ron Clements'),
-(31, 'Pete Docter'),
-(32, 'Destin Daniel Cretton'),
-(33, 'Aaron Horvath'),
-(34, 'Antoine Fuqua'),
-(35, 'Phil Lord et Christopher Miller'),
-(36, 'Takashi Yamazaki'),
-(39, 'David Frankel');
+INSERT INTO `directors` (`id`, `name`, `photo`, `description`) VALUES
+(1, 'Christopher Nolan', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8G4BG9vQtRSx0Sitx4sQXvr2eLdfS0b7VBSD4p04Nig&s=10', 'British-American filmmaker known for Inception, Interstellar and The Dark Knight.'),
+(2, 'George Miller', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvoHYkrof1qaWStnFZFw6jjV9uOADKxkl_vz9Q5dSnyw&s=10', 'Australian filmmaker best known for the Mad Max film series and Happy Feet.'),
+(3, 'Chad Stahelski', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCcPp0cRmv0L-MjX_As3265Stz5gFr2wHbx39M_ibVhg&s=10', 'American filmmaker and stunt coordinator known for directing the John Wick films.'),
+(4, 'Ridley Scott', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSd0t5o7PFpVSywxdDOVbEFaBa3ltXSgN7Bh8xqIYb3lQ&s=10', 'British director known for Alien, Gladiator, Blade Runner and The Martian.'),
+(5, 'Joss Whedon', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQzZkfBdcX_hifZ76ad-QCQRToLck_WR-abbfoiIB_PQ&s=10', 'American filmmaker and screenwriter known for The Avengers and Buffy the Vampire Slayer.'),
+(6, 'Christopher McQuarrie', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMwqh7CO-r_0dJr-uXkUedtixndpTirIkMARYy72QwZQ&s=10', 'American filmmaker and screenwriter known for the Mission: Impossible film series.'),
+(7, 'Lana Wachowski', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKPEeyN7tolfIsoynXmdQS51cu7R3BuV2z1A2mouXwrA&s=10', 'American filmmaker known for co-creating The Matrix and directing science fiction films.'),
+(8, 'Lilly Wachowski', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5uLeZkdgHCiEqx92QP_0aJEuxv2sW_tVyoH-PL0Y_IQ&s=10', 'American filmmaker and screenwriter known for co-creating The Matrix.'),
+(9, 'Joseph Kosinski', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTmrPq2D2ICEb2SekTlim-hA6KtADtqV3ykbYxcPZ-qg&s=10', 'American filmmaker known for Top Gun: Maverick, Tron: Legacy and Oblivion.'),
+(10, 'Ryan Coogler', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRP61d9WyHh5FODFDEQPa2gNYaVQQeT8NpQ7TccQNTRLg&s=10', 'American filmmaker known for Creed, Black Panther and Fruitvale Station.'),
+(11, 'Frank Darabont', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8Z9JGicjFp9yepNl_Yo0HoQoUXt9u5_CWAzw51S8BKA&s=10', 'American filmmaker and screenwriter known for The Shawshank Redemption and The Green Mile.'),
+(12, 'Robert Zemeckis', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSN7zmJKoyDjCbxuk6d76OUPAGVimzOB97G07-9iLlaA&s=10', 'American director known for Back to the Future, Forrest Gump and Cast Away.'),
+(13, 'Francis Ford Coppola', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsiZs6MTD9dxmJVGFs-NcVEVqR--n6pIhw8u2byCcCzQ&s=10', 'American filmmaker known for The Godfather trilogy and Apocalypse Now.'),
+(14, 'James Cameron', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuYZpbudIv9b-Lb1oMPTBqtX8K_v_gLHLsLcEEQXJeuQ&s=10', 'Canadian filmmaker known for Titanic, Avatar and The Terminator.'),
+(15, 'Ron Howard', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHS54QF6SnNax8T3uIB54jvUIb5r7sPzcrcSK4dvWl2g&s=10', 'American director known for A Beautiful Mind, Apollo 13 and The Da Vinci Code.'),
+(16, 'Gabriele Muccino', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyh-TIjT7LZhpXvMyJmU4No1CSLWb0wCXNRwWpPWcAsw&s=10', 'Italian filmmaker known for The Pursuit of Happyness and Seven Pounds.'),
+(17, 'Damien Chazelle', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHqxv-Zevi6Zg1fNWXPwANlGXi_eRwVNHoxkq61lHG8w&s=10', 'American filmmaker known for Whiplash, La La Land and Babylon.'),
+(18, 'Todd Phillips', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqGi-rns6SHBQu2QU-cyKi3Jlgllmzz8rR2-5PpJZpxw&s=10', 'American filmmaker known for The Hangover trilogy and Joker.'),
+(19, 'David Fincher', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxdU4I5o-Co9Y7T-H-BZXwu_gHvAIR3uTwot0RI0IpgA&s', 'American director known for Fight Club, Se7en, Gone Girl and The Social Network.'),
+(20, 'John Lasseter', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlPYL_0zLok22EIb7MuKZqPfynDQwen-vdqETYIrmYYQ&s=10', 'American animator and filmmaker known for Toy Story and Cars.'),
+(21, 'Andrew Stanton', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW_gvnp3mDBj3ZIqb9KW2423klpJ0TXgnhtfhlD-f9zQ&s=10', 'American filmmaker and animator known for Finding Nemo and WALL-E.'),
+(22, 'Roger Allers', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUcoKdGFk1ELtT7lrQhogMn1qMcl7QvkdPewElGl71pg&s=10', 'American animation director and screenwriter known for The Lion King.'),
+(23, 'Chris Buck', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRdvsFbvW75BRLBVrpbBMT4dKxO0476OybICWsTbIjpA&s=10', 'American animation director known for Frozen and Tarzan.'),
+(24, 'Vicky Jenson', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3C9BHNk43v5cmY6sxRS-w-OEVhwfmKiQ1A_djPEZOEg&s=10', 'American filmmaker and animator known for Shrek and Shark Tale.'),
+(25, 'Lee Unkrich', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlWqnQVMKPk5IcsfEIcX60wd67aUIFoZ85WMUPb56nrw&s=10', 'American filmmaker and editor known for Toy Story 3, Coco and Finding Nemo.'),
+(26, 'Pete Docter', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQExLNokUwwGiePp-b1B209SoLjxdukXEme572mB5TFaA&s=10', 'American film director, animator and screenwriter known for directing Up, Inside Out and Soul.'),
+(27, 'Brad Bird', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTO1Zp-NOgpW10E-P6f8_cxbrzGrL0iERQiUOFb5qGOyA&s=10', 'American filmmaker and animator known for The Incredibles, Ratatouille and The Iron Giant.'),
+(28, 'Bob Peterson', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmnoUyBygieWWHX4GszVTdcWUPiakVWGfc4bykrv-WLw&s=10', 'American animator, screenwriter and director known for Up and Finding Nemo.'),
+(29, 'Rich Moore', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThkBTr3yn2u6CdycWhlCcxkembRQKAbPBZuJMgUqBQLw&s=10', 'American animation director known for Wreck-It Ralph and Zootopia.'),
+(30, 'Ron Clements', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2_v42Ors26Y8ZgPdC7-85wowK1pJXuabVilTWQ1atZg&s=10', 'American animation director known for The Little Mermaid, Aladdin and Moana.'),
+(31, 'Pete Docter', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQExLNokUwwGiePp-b1B209SoLjxdukXEme572mB5TFaA&s=10', 'American filmmaker and Pixar executive known for Monsters, Inc., Up and Inside Out.'),
+(32, 'Destin Daniel Cretton', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQ0cZ7yK_o1k0jZsKEQygGOdBbgmmkz1hiqvjPfxuZCQ&s=10', 'American filmmaker known for Short Term 12, Just Mercy and Shang-Chi and the Legend of the Ten Rings.'),
+(33, 'Aaron Horvath', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk2WSXrjtusS3CifWAqkJSLQqzCYSp_sktqu13d6XhEg&s=10', 'American animator and director known for Teen Titans Go! and The Super Mario Bros. Movie.'),
+(34, 'Antoine Fuqua', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdAvw74gZKOqxgNbTCs5xxJBeAZAP7Bgbp889cUJQmOw&s=10', 'American film director known for Training Day, The Equalizer and Olympus Has Fallen.'),
+(35, 'Phil Lord et Christopher Miller', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRROMVhSSMHN1c8E46z0bPvA8ZlzrQL7A8-fnQ_PxHoKQ&s=10', 'American filmmaking duo known for The LEGO Movie, 21 Jump Street and Spider-Man: Into the Spider-Verse.'),
+(36, 'Takashi Yamazaki', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKaBega3kfD1tb0LGKXA1BYojZ9MfDr68tVRcVX8zpKw&s=10', 'Japanese filmmaker and visual effects artist known for Godzilla Minus One and Stand by Me Doraemon.'),
+(39, 'David Frankel', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpOTngdtDVtVDen9TH-Q0KBSYu3QkessGUNbEi2L251A&s=10', 'American film director known for The Devil Wears Prada, Marley and Me and Hope Springs.');
 
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `genres`
+--
 
 CREATE TABLE `genres` (
   `id` int(11) NOT NULL,
   `name` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-
+--
+-- Déchargement des données de la table `genres`
+--
 
 INSERT INTO `genres` (`id`, `name`) VALUES
 (1, 'Action'),
@@ -115,7 +192,11 @@ INSERT INTO `genres` (`id`, `name`) VALUES
 (2, 'Drama'),
 (4, 'Famille');
 
+-- --------------------------------------------------------
 
+--
+-- Structure de la table `movies`
+--
 
 CREATE TABLE `movies` (
   `id` int(11) NOT NULL,
@@ -129,6 +210,9 @@ CREATE TABLE `movies` (
   `is_kids` tinyint(1) DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Déchargement des données de la table `movies`
+--
 
 INSERT INTO `movies` (`id`, `title`, `description`, `image`, `release_date`, `price`, `director_id`, `genre_id`, `is_kids`) VALUES
 (1, 'The Dark Knight', 'À Gotham City, Batman poursuit son combat contre la criminalité avec l aide du lieutenant Gordon et du procureur Harvey Dent. L apparition du Joker, un criminel imprévisible, plonge la ville dans le chaos et met à l épreuve les valeurs de ses habitants. Batman doit faire face à des choix difficiles pour protéger Gotham et préserver l espoir.', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQd-hQu8kI8dz7XoTg5zBtdbrqURCVAAJ1f5-_JRRNR4A&s=10', '2008-07-18', 9.99, 1, 1, 0),
@@ -171,13 +255,20 @@ INSERT INTO `movies` (`id`, `title`, `description`, `image`, `release_date`, `pr
 (41, 'Project Hail Mary', 'Ryland Grace se réveille seul à bord d’un vaisseau spatial, à des années-lumière de la Terre, sans se souvenir immédiatement de sa mission. Il découvre progressivement qu’il représente le dernier espoir de l’humanité face à une menace qui pourrait provoquer l’extinction de la vie sur notre planète. Grâce à ses connaissances scientifiques et à des rencontres inattendues, il tente de trouver une solution pour sauver le monde.', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS34CltVd8Gr21BGM5yXb3BGaPe566GvqeEDE-tR7qzQQ&s=10', '2026-03-20', 9.99, 35, 5, 0),
 (42, 'The Devil Wears Prada 2', 'Plusieurs années après ses débuts dans le monde exigeant de la mode, Andy Sachs retrouve Miranda Priestly et l’univers du magazine Runway. Alors que le secteur de la presse traverse de profonds changements, les anciennes relations professionnelles prennent une nouvelle dimension. Entre ambition, rivalités et décisions difficiles, les personnages doivent s’adapter à un monde de la mode en pleine évolution.', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0YJ8F1ZxZzkVTo-7Xj-nZ7J85mfVVjQa_xyAo5tuJPw&s=10', '2026-05-01', 8.99, 39, 2, 0);
 
+-- --------------------------------------------------------
 
+--
+-- Structure de la table `movie_actors`
+--
 
 CREATE TABLE `movie_actors` (
   `movie_id` int(11) NOT NULL,
   `actor_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Déchargement des données de la table `movie_actors`
+--
 
 INSERT INTO `movie_actors` (`movie_id`, `actor_id`) VALUES
 (1, 1),
@@ -219,9 +310,44 @@ INSERT INTO `movie_actors` (`movie_id`, `actor_id`) VALUES
 (19, 9),
 (19, 30),
 (20, 31),
-(20, 32);
+(20, 32),
+(21, 20),
+(21, 33),
+(22, 34),
+(22, 35),
+(23, 36),
+(23, 37),
+(24, 38),
+(24, 39),
+(25, 40),
+(25, 41),
+(26, 42),
+(26, 43),
+(27, 44),
+(27, 45),
+(28, 46),
+(28, 47),
+(29, 48),
+(29, 49),
+(30, 50),
+(30, 51),
+(31, 52),
+(31, 53),
+(32, 54),
+(32, 55),
+(36, 64),
+(37, 20),
+(38, 65),
+(39, 66),
+(40, 67),
+(41, 68),
+(42, 69);
 
+-- --------------------------------------------------------
 
+--
+-- Structure de la table `orders`
+--
 
 CREATE TABLE `orders` (
   `id` int(11) NOT NULL,
@@ -231,7 +357,26 @@ CREATE TABLE `orders` (
   `status` varchar(30) DEFAULT 'completed'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Déchargement des données de la table `orders`
+--
 
+INSERT INTO `orders` (`id`, `user_id`, `total_amount`, `order_date`, `status`) VALUES
+(1, 1, 34.96, '2026-11-15 20:45:23', 'completed'),
+(2, 1, 7.99, '2026-11-15 20:58:19', 'completed'),
+(3, 5, 7.99, '2026-11-15 21:10:52', 'completed'),
+(4, 1, 7.99, '2026-11-16 14:31:27', 'completed'),
+(5, 1, 18.97, '2026-11-17 19:30:10', 'completed'),
+(6, 1, 52.94, '2026-11-19 16:39:52', 'completed'),
+(7, 1, 9.99, '2026-11-19 20:27:34', 'completed'),
+(8, 1, 7.99, '2026-11-19 20:47:54', 'completed'),
+(9, 1, 7.99, '2026-11-19 20:50:44', 'completed');
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `order_items`
+--
 
 CREATE TABLE `order_items` (
   `id` int(11) NOT NULL,
@@ -240,6 +385,36 @@ CREATE TABLE `order_items` (
   `price` decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Déchargement des données de la table `order_items`
+--
+
+INSERT INTO `order_items` (`id`, `order_id`, `movie_id`, `price`) VALUES
+(1, 1, 37, 7.99),
+(2, 1, 39, 7.99),
+(3, 1, 40, 8.99),
+(4, 1, 41, 9.99),
+(5, 2, 37, 7.99),
+(6, 3, 37, 7.99),
+(7, 4, 39, 7.99),
+(8, 5, 4, 6.99),
+(9, 5, 22, 5.99),
+(10, 5, 27, 5.99),
+(11, 6, 4, 6.99),
+(12, 6, 13, 9.99),
+(13, 6, 36, 9.99),
+(14, 6, 37, 7.99),
+(15, 6, 40, 8.99),
+(16, 6, 42, 8.99),
+(17, 7, 38, 9.99),
+(18, 8, 10, 7.99),
+(19, 9, 17, 7.99);
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `users`
+--
 
 CREATE TABLE `users` (
   `id` int(11) NOT NULL,
@@ -249,100 +424,176 @@ CREATE TABLE `users` (
   `created_at` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Déchargement des données de la table `users`
+--
 
+INSERT INTO `users` (`id`, `username`, `email`, `password`, `created_at`) VALUES
+(1, 'test', 'test@gamil.com', '$2y$12$LgrIiItGPnfiKuKVUHbbLuC8rHLReYNKbwMPGSABxjPoquHByzC46', '2026-11-14 18:35:16'),
+(2, 'nouha', 'nouha@gmail.com', '$2y$12$qetSOhFmEqBKKytY69r/aOeMZGirkNcoPlSx.rGFe2TQObizjTZWy', '2026-11-15 18:02:18'),
+(5, 'anis', 'anis@gmail.com', '$2y$12$hS7AXs9zN30VQTrxOGfHceYSukcrhGvmbxCwRxrGRzF4DTRhlhKgW', '2026-11-15 21:10:12'),
+(6, 'test2', 'test2@gmail.com', '$2y$12$xd.GOZD7DF3uATINixMFguebuBie4SxJFDnGcwmsDaxgAPr56YpTW', '2026-11-15 21:13:43'),
+(7, 'test3', 'test3@gmail.com', '$2y$12$Np9eWZdgFhJr2joEVFbEE.70Cew5w.EhxYoYM1BSVXDZmsIXtjD12', '2026-11-15 21:15:15');
+
+--
+-- Index pour les tables déchargées
+--
+
+--
+-- Index pour la table `actors`
+--
 ALTER TABLE `actors`
   ADD PRIMARY KEY (`id`);
 
-
+--
+-- Index pour la table `cart_items`
+--
 ALTER TABLE `cart_items`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `user_id` (`user_id`,`movie_id`),
   ADD KEY `movie_id` (`movie_id`);
 
+--
+-- Index pour la table `directors`
+--
 ALTER TABLE `directors`
   ADD PRIMARY KEY (`id`);
 
+--
+-- Index pour la table `genres`
+--
 ALTER TABLE `genres`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `name` (`name`);
 
+--
+-- Index pour la table `movies`
+--
 ALTER TABLE `movies`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_movie_director` (`director_id`),
   ADD KEY `fk_movie_genre` (`genre_id`);
 
-
+--
+-- Index pour la table `movie_actors`
+--
 ALTER TABLE `movie_actors`
   ADD PRIMARY KEY (`movie_id`,`actor_id`),
   ADD KEY `actor_id` (`actor_id`);
 
+--
+-- Index pour la table `orders`
+--
 ALTER TABLE `orders`
   ADD PRIMARY KEY (`id`),
   ADD KEY `user_id` (`user_id`);
 
-
+--
+-- Index pour la table `order_items`
+--
 ALTER TABLE `order_items`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `order_id` (`order_id`,`movie_id`),
   ADD KEY `movie_id` (`movie_id`);
 
-
+--
+-- Index pour la table `users`
+--
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `email` (`email`);
 
+--
+-- AUTO_INCREMENT pour les tables déchargées
+--
 
+--
+-- AUTO_INCREMENT pour la table `actors`
+--
 ALTER TABLE `actors`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=71;
 
-
+--
+-- AUTO_INCREMENT pour la table `cart_items`
+--
 ALTER TABLE `cart_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
 
-
+--
+-- AUTO_INCREMENT pour la table `directors`
+--
 ALTER TABLE `directors`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=40;
 
+--
+-- AUTO_INCREMENT pour la table `genres`
+--
 ALTER TABLE `genres`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
-
+--
+-- AUTO_INCREMENT pour la table `movies`
+--
 ALTER TABLE `movies`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
 
+--
+-- AUTO_INCREMENT pour la table `orders`
+--
 ALTER TABLE `orders`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
-
+--
+-- AUTO_INCREMENT pour la table `order_items`
+--
 ALTER TABLE `order_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
-
+--
+-- AUTO_INCREMENT pour la table `users`
+--
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
+--
+-- Contraintes pour les tables déchargées
+--
 
+--
+-- Contraintes pour la table `cart_items`
+--
 ALTER TABLE `cart_items`
   ADD CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),
   ADD CONSTRAINT `cart_items_ibfk_2` FOREIGN KEY (`movie_id`) REFERENCES `movies` (`id`);
 
-
+--
+-- Contraintes pour la table `movies`
+--
 ALTER TABLE `movies`
   ADD CONSTRAINT `fk_movie_director` FOREIGN KEY (`director_id`) REFERENCES `directors` (`id`),
   ADD CONSTRAINT `fk_movie_genre` FOREIGN KEY (`genre_id`) REFERENCES `genres` (`id`);
 
-
+--
+-- Contraintes pour la table `movie_actors`
+--
 ALTER TABLE `movie_actors`
   ADD CONSTRAINT `movie_actors_ibfk_1` FOREIGN KEY (`movie_id`) REFERENCES `movies` (`id`),
   ADD CONSTRAINT `movie_actors_ibfk_2` FOREIGN KEY (`actor_id`) REFERENCES `actors` (`id`);
 
-
+--
+-- Contraintes pour la table `orders`
+--
 ALTER TABLE `orders`
   ADD CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
 
-
+--
+-- Contraintes pour la table `order_items`
+--
 ALTER TABLE `order_items`
   ADD CONSTRAINT `order_items_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`),
   ADD CONSTRAINT `order_items_ibfk_2` FOREIGN KEY (`movie_id`) REFERENCES `movies` (`id`);
 COMMIT;
 
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

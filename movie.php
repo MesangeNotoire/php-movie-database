@@ -1,6 +1,18 @@
 <?php
 session_start();
 require_once 'connexion_data_base.php';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_cart'])) {
+    if (!isset($_SESSION['user_id'])) {
+        header('Location: user-login.php');
+        exit;
+    }
+
+    $movie_id = filter_input(INPUT_POST, 'movie_id', FILTER_VALIDATE_INT);
+    if ($movie_id) {
+        header('Location: cart.php?add=' . $movie_id);
+        exit;
+    }
+}
 
 
 
@@ -13,14 +25,28 @@ $film = null;
 if ($id !== false && $id !== null) {
 
 // Alors je prépare les informations du film via la base de données
-    $stmt = $pdo->prepare('SELECT m.*, d.name AS director_name, g.name AS genre_name, a.name AS actors_name 
-    FROM movies m 
-    JOIN directors d on d.id = m.director_id
-    JOIN genres g on g.id = m.genre_id 
-    JOIN actors a on a.id = m.genre_id
-    WHERE m.id = :id');
+    $stmt = $pdo->prepare('SELECT m.*, d.name AS director_name, g.name AS genre_name, GROUP_CONCAT(a.name SEPARATOR ", ") AS actors_name 
+    FROM movies m
+    JOIN directors d ON d.id = m.director_id
+    JOIN genres g ON g.id = m.genre_id
+    LEFT JOIN movie_actors ma ON ma.movie_id = m.id
+    LEFT JOIN actors a ON a.id = ma.actor_id
+    WHERE m.id = :id
+    GROUP BY m.id
+');
     $stmt->execute(['id' => $id]);
     $film = $stmt->fetch(PDO::FETCH_ASSOC);
+}
+$acteurs = [];
+
+if ($film) {
+    $stmtActeurs = $pdo->prepare('
+        SELECT a.id, a.name FROM actors a
+        INNER JOIN movie_actors ma ON ma.actor_id = a.id
+        WHERE ma.movie_id = :id ');
+
+    $stmtActeurs->execute(['id' => $id]);
+    $acteurs = $stmtActeurs->fetchAll(PDO::FETCH_ASSOC);
 }
 
 
@@ -72,19 +98,30 @@ if (!$film) {
                 </div>
                 <div id="movie-director">
                     <h2>Réalisateur:</h2>
-                    <p><a href="realisateur.php?id=<?= (int)$film['director_id'] ?>">
-                            <?= htmlspecialchars($film['director_name']) ?></p>
+                    <p><a href="director.php?id=<?= (int)$film['director_id'] ?>">
+                            <?= htmlspecialchars($film['director_name']) ?></a></p>
                 </div>
-                <div id="movie-actors">
-                    <h2>Actors:</h2>
-                    <p><?= htmlspecialchars($film['actors_name']) ?></p>
-                </div>
+               <div id="movie-actors">
+    <h2>Actors:</h2>
+    <p><?php if (!empty($acteurs)): ?>
+            <?php foreach ($acteurs as $acteur): ?>
+                <a href="actor.php?id=<?= (int)$acteur['id'] ?>">
+                    <?= htmlspecialchars($acteur['name']) ?></a>
+            <?php endforeach; ?>
+        <?php else: ?> Aucun acteur <?php endif; ?>
+    </p>
+</div>
                 <div id="movie-synopsis">
                     <h2>Synopsis:</h2>
                     <p><?= htmlspecialchars($film['description']) ?></p>
                 </div>
                 <div class="prix-film"><?= htmlspecialchars($film['price']) ?> €</div>
-                <button class="btn" role="button">Ajouter au Panier</button>
+               <form method="POST">
+    <input type="hidden" name="movie_id" value="<?= (int)$film['id'] ?>">
+    <button type="submit" name="add_to_cart" class="btn">
+        Ajouter au Panier
+    </button>
+</form>
             </div>
     </div>
 <?php endif; ?>
