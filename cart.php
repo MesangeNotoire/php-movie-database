@@ -1,0 +1,128 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+    header('Location: user-login.php');
+    exit;
+}
+require_once 'connexion_data_base.php';
+
+if (isset($_POST['remove_movie'])) { // supp le film du panier
+    $movie_id = filter_input(INPUT_POST, 'movie_id', FILTER_VALIDATE_INT);
+    if ($movie_id) {
+        $sql = "DELETE FROM cart_items WHERE user_id = ? AND movie_id = ?";
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$_SESSION['user_id'], $movie_id]);
+    }
+    header('Location: cart.php');
+    exit;
+}
+
+if (isset($_GET['add'])) { // ajouter le film de la page de movies 
+    $movie_id = filter_input(INPUT_GET, 'add', FILTER_VALIDATE_INT);
+    if ($movie_id) {
+        $user_id = $_SESSION['user_id'];
+        $sql = " INSERT IGNORE INTO cart_items (user_id, movie_id)
+    SELECT ?, m.id FROM movies m WHERE m.id = ?
+    AND NOT EXISTS ( SELECT 1 FROM order_items oi INNER JOIN orders o ON o.id = oi.order_id
+        WHERE oi.movie_id = m.id AND o.user_id = ? AND o.status = 'completed'
+    )
+";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute([$user_id, $movie_id, $user_id]);
+    }
+    header('Location: cart.php');
+    exit;
+}
+
+if (isset($_POST['movie_id'])) {  // ajouter le film au panier 
+
+    $movie_id = (int) $_POST['movie_id'];
+    $user_id = $_SESSION['user_id'];
+    $sql = "INSERT IGNORE INTO cart_items (user_id, movie_id)
+            VALUES (?, ?)";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([$user_id, $movie_id]);
+}
+// récupérer les films du panier
+$sql = "SELECT movies.* FROM movies INNER JOIN cart_items ON movies.id = cart_items.movie_id
+        WHERE cart_items.user_id = ?";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute([$_SESSION['user_id']]);
+
+$films = $stmt->fetchAll(PDO::FETCH_ASSOC);
+// calculer le total des films 
+$sql = "SELECT SUM(movies.price) FROM movies INNER JOIN cart_items ON movies.id = cart_items.movie_id
+WHERE cart_items.user_id = ?";
+$stmt = $pdo->prepare($sql);
+$stmt->execute([$_SESSION['user_id']]);
+$total = $stmt->fetchColumn()
+?>
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+
+    <title>Panier</title>
+    <link rel="stylesheet" type="text/css" href="./css/style-index.css">
+    <link rel="stylesheet" type="text/css" href="../css/style-top-menu.css">
+    <link rel="stylesheet" type="text/css" href="../css/style-cards.css">
+
+
+</head>
+
+<body>
+    <div id="top-menu">
+        <?php include './layout/header.php'; ?>
+    </div>
+    <h1>Mon panier</h1>
+    <?php if (!empty($films)) { ?>
+        <div class="films-container">
+            <?php foreach ($films as $film) { ?>
+                <div class="film-card">
+                    <img src="<?= htmlspecialchars($film['image']) ?>"
+                        alt="<?= htmlspecialchars($film['title']) ?>">
+                    <h3><?= htmlspecialchars($film['title']) ?></h3>
+                    <p><?php echo htmlspecialchars(mb_strimwidth($film['description'], 0, 120, '...')); ?>
+                        <a href="./movie.php?id=<?= (int)$film['id'] ?>" id="voir-plus"> Voir plus </a>
+                    </p>
+                    <div id="caractéristiques">
+                        <p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
+                        <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p>
+                        <form method="POST">
+                            <input type="hidden" name="movie_id" value="<?= (int)$film['id'] ?>">
+                            <button type="submit"   name="remove_movie" class="button">   Supprimer
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            <?php } ?>
+        </div>
+        </div>
+        <h3 class="total">Total : <?php echo number_format((float)$total, 2); ?> €</h3>
+        <a href="order.php" class="button">Passer commande</a>
+    <?php } else { ?>
+        <h3 class="empty-cart">Votre panier est vide.</h3>
+    <?php } ?>
+
+    </div>
+    </div>
+
+    <div id="bottom-menu">
+        <?php include './layout/footer.php'; ?>
+    </div>
+
+</body>
+
+</html>
