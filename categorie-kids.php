@@ -36,7 +36,8 @@ $films = $requete->fetchAll(PDO::FETCH_ASSOC);
             <img src="<?= htmlspecialchars($film['image']) ?>"
                  alt="<?= htmlspecialchars($film['title']) ?>">
             <h3><?= htmlspecialchars($film['title']) ?></h3>
-         <p><?= htmlspecialchars($film['description']) ?></p>
+         <p><?php echo htmlspecialchars(mb_strimwidth($film['description'], 0, 120, '...')); ?>
+                    <a href="./movie.php?id=<?= (int)$film['id'] ?>"> Voir plus </a></p>
             <p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
             <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p>
             <?php if (isset($_SESSION['user_id'])) { ?>

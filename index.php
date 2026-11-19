@@ -52,7 +52,8 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
                     <img src="<?php echo htmlspecialchars($film['image']); ?>"
                         alt="<?php echo htmlspecialchars($film['title']); ?>">
                     <h3><?php echo htmlspecialchars($film['title']); ?></h3>
-                    <p><?php echo htmlspecialchars($film['description']); ?></p>
+                    <p><?php echo htmlspecialchars(mb_strimwidth($film['description'], 0, 120, '...')); ?>
+                    <a href="./movie.php?id=<?= (int)$film['id'] ?>"> Voir plus </a></p>
                     <?php if (isset($_SESSION['user_id'])) { ?>
                         <form action="cart.php" method="POST">
                             <input type="hidden" name="movie_id"
@@ -89,15 +90,16 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
 
     <div id="searchbar">
         <form method="GET" action="#searchbar" role="search">
-            <input type="search" name="s" placeholder="Rechercher un film par titre ou réalisateur" value="<?= isset($_GET['s']) ? htmlspecialchars($_GET['s'], ENT_QUOTES, 'UTF-8') : '' ?>">
-            <input type="submit">
+            <input type="search" id="barre" name="s" placeholder="Rechercher un film par titre ou réalisateur" value="<?= isset($_GET['s']) ? htmlspecialchars($_GET['s'], ENT_QUOTES, 'UTF-8') : '' ?>">
+            <button type="submit" class="bouton-loupe" aria-label="Rechercher"><img src="./images-ressources/magnifying-glass.svg"/></button>
         </form>
     </div>
 
+<div id="results">
     <?php if (!empty($allfilms) || !empty($alldir)): ?>
         <?php if (!empty($allfilms)): ?>
-            <h2>Films</h2>
-            <ul>
+            <h2 class="title-result">Films</h2>
+            <ul class="list.container">
                 <?php foreach ($allfilms as $film): ?>
                     <li><a href="movie.php?id=<?= (int)$film['id'] ?>"><?= htmlspecialchars($film['title'], ENT_QUOTES, 'UTF-8') ?></a></li>
                 <?php endforeach; ?>
@@ -105,16 +107,18 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
         <?php endif; ?>
 
         <?php if (!empty($alldir)): ?>
-            <h2>Réalisateurs</h2>
-            <ul>
+            <h2 class="title-result">Réalisateurs</h2>
+            <ul class="list.container">
                 <?php foreach ($alldir as $dir): ?>
                     <li><a href="director.php?id=<?= (int)$dir['id'] ?>"><?= htmlspecialchars($dir['name'], ENT_QUOTES, 'UTF-8') ?></a></li>
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>
     <?php elseif (isset($_GET['s']) && trim($_GET['s']) !== ''): ?>
-        <p>Aucun résultat ne correspond à votre recherche</p>
+        <h2 class="title-result">Aucun résultat ne correspond à votre recherche</p>
     <?php endif; ?>
+
+    </div>
 
 
 

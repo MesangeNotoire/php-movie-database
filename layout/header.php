@@ -19,5 +19,4 @@ if (session_status() === PHP_SESSION_NONE) { // session_status = vérifie si la 
         <div> <a href="../user-login.php">Se connecter</a>
         </div>
     <?php } ?>
-    <div><img src="../images-ressources/moon.svg" alt="Passer en mode sombre" class="icon"></div>
 </nav>
