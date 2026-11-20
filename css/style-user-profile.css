@@ -36,24 +36,43 @@ body {
   margin-left: 2em;
 }
 
-.user-profile {
+.formulaire {
   display: flex;
   flex-direction: column;
+  gap: 1rem, 1.5rem;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+
+.champ-formulaire {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   gap: 1em;
+  min-width: none;
 
 }
 
-.user-profile-form {
-  display: flex;
-  flex-direction: column;
+.formulare label {
+  color: var(--lavender-200);
+  font-weight: 600;
+  margin-top: 0.5em;
 }
 
- label {
-    font-size: 1em;
-    margin-left: 2em;
-    flex-grow: 1;
-    color: white;
-  }
+.formulaire input {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-bottom : 0.5em;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--lavender-850);
+  background-color: var(--lavender-200);
+  border: 2px solid var(--lavender-400);
+  border-radius: 6px;
+}
+
 
  #change-password {
     display: flex;

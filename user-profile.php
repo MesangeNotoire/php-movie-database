@@ -145,15 +145,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <section class="password-section">
     <h2>Changer mon mot de passe</h2>
+    
     <p><?php echo htmlspecialchars($message); ?></p>
-    <form method="POST">
-        <label>Ancien mot de passe :</label>
+    <form class="formulaire" action="changement-mot-de-passe" method="POST">
+        <div class="champ-formulaire">
+        <label for="old-password">Ancien mot de passe :</label>
         <input type="password" name="old_password" required>
-        <label>Nouveau mot de passe :</label>
+        </div>
+        <div class="champ-formulaire">
+        <label for="new-password">Nouveau mot de passe :</label>
         <input type="password" name="new_password" required>
-        <label>Confirmer le nouveau mot de passe :</label>
+        </div>
+        <div class="champ-formulaire">
+        <label for="confirm-password">Confirmer le nouveau mot de passe :</label>
         <input type="password" name="confirm_password" required>
+        </div>
+        <div class="action-formulaire">
         <button type="submit" id="change-password">Modifier le mot de passe</button>
+        </div>
     </form>
     <a href="user-profile.php"></a>
 </section>
