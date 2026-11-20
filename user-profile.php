@@ -145,7 +145,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <a href="user-profile.php"></a>
 </section>
 <div class="logout-container">
-    <a href="logout.php" class="logout-button">Déconnexion</a>
+    <a href="./logout.php" class="logout-button">Déconnexion</a>
 </div>
 
 <div id="bottom-menu">
