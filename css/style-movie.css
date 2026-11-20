@@ -20,6 +20,12 @@
   font-family: 'Source Sans 3', sans-serif;
 }
 
+body *{
+    box-sizing: border-box; /*empêche les éléments du site de déborder de la page*/
+    margin: 0;
+    text-wrap: pretty;
+}
+
 
 #movie-section {
     display: flex;
@@ -53,14 +59,26 @@
     text-align: left;
     display: flex;
     flex-direction: column;
+    gap: 1.3em;
 }
 
 #movie-title {
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    color: var(--mauve);
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--gold-400);
     text-decoration: none;
     font-size: 2em;
     padding: 0%;
+}
+
+#movie-actors:hover, #movie-director:hover {
+ text-decoration: underline;
+ color: var(--gold-400);
+}
+
+.prix-film {
+    color: var(--gold-400);
+    font-size: 1.2em;
+    font-weight: bold;
 }
 
 @media only screen and (max-width: 800px) {
@@ -68,9 +86,6 @@
     #movie-section {
         display: flex;
         flex-direction: column;
-        background-color: var(--grey);
-        opacity: 0.75;
-        padding: 1em;
 
     }
 
@@ -89,4 +104,27 @@
         }
     }
 
+}
+
+.btn {
+display: flex;
+    background: var(--gold-400);
+    border: 1px solid var(--gold-400);
+    border-radius: 6px;
+    box-shadow: rgba(0, 0, 0, 0.1) 1px 2px 4px;
+    box-sizing: border-box;
+    color: var(--white);
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 16px;
+    min-height: 40px;
+    outline: 0;
+    padding: 10px 12px;
+}
+
+.btn:hover {
+    background-color: white;
+    color: var(--gold-400);
 }

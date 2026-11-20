@@ -11,12 +11,16 @@ $sql = "SELECT * FROM users WHERE id = ?";
 $stmt = $pdo->prepare($sql);
 $stmt->execute([$_SESSION['user_id']]);
 
+
+
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
 // récupérer les commandes de l'utilisateur
 $sql = "SELECT * FROM orders WHERE user_id = ? ORDER BY order_date DESC";
 $stmt = $pdo->prepare($sql);
 $stmt->execute([$_SESSION['user_id']]);
 $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+
 
 $message = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -25,10 +29,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $confirm_password = $_POST['confirm_password'];
     // récupérer le mot de passe actuel
 
+
+
     $sql = "SELECT password FROM users WHERE id = ?";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([$_SESSION['user_id']]);
-    $NUser = $stmt->fetch(PDO::FETCH_ASSOC); // $NUser = on doit ajouté une autre variable que User
+    $NUser = $stmt->fetch(PDO::FETCH_ASSOC); // $NUser = on doit ajouter une autre variable que User
+
+
 
     if ($NUser && password_verify($old_password, $NUser['password'])) {
         if ($new_password === $confirm_password) {
@@ -77,8 +85,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php if ($user) { ?>
 
             <h1>Bienvenue <?php echo htmlspecialchars($user['username']); ?> !</h1>
+            <!-- Affiche le nom de l'utilisateur lorsqu'il se connecte sur la page-->
+
+
         <?php } else { ?>
             <p>Utilisateur introuvable.</p> <?php } ?>
+
+
     </div>
     <?php if (isset($_GET['deja_achete'])) {
         echo '<p class="error-message">  Vous avez déjà acheté : ' . htmlspecialchars($_GET['deja_achete']) . '. Ce film ne sera pas commandé une deuxième fois.
