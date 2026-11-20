@@ -1,0 +1,107 @@
+:root {
+ --lavender-50: #FAF8FF;
+  --lavender-100: #F4F1FA;
+  --lavender-200: #F1ECFB;
+  --lavender-300: #DDD3F2;
+  --lavender-400: #A9A0C2;
+  --lavender-600: #6B6285;
+  --lavender-700: #3A2F57;
+  --lavender-800: #241C38;
+  --lavender-850: #1B1530;
+  --lavender-900: #1A1428;
+  --lavender-950: #0F0B1A;
+   --violet-300: #A78BFA;
+  --violet-400: #8B5CF6;
+  --violet-500: #7C3AED;
+  --violet-600: #6D28D9;
+  --violet-700: #5B21B6;
+  --gold-400: #F5B83D;
+  font-family: 'Montserrat', sans-serif;
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+body *{
+    box-sizing: border-box; /*empêche les éléments du site de déborder de la page*/
+    margin: 0;
+    text-wrap: pretty;
+}
+
+body {
+    background-color: var(--lavender-800);
+    color: var(--lavender-200);
+}
+
+
+#actor-section {
+    display: flex;
+    flex-direction: row;
+    background-color: var(--lavender-800);
+    opacity: 0.75;
+    padding: 1em;
+
+}
+
+.picture-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-self: center;
+    width: 17rem;
+    height: 20rem;
+    padding-right: 3em;
+
+    >img {
+        width: 15rem;
+        height: 20rem;
+        align-self: center;
+        ;
+    }
+}
+
+h1 {
+    color: var(--gold-400);
+}
+
+.actor-description {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--white);
+    font-size: 1em;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 1.3em;
+}
+
+.actor-films ul {
+    padding: 0;
+}
+
+.actor-films ul:hover {
+   color: var(--gold-400);
+   text-decoration: underline;
+}
+
+@media only screen and (max-width: 800px) {
+
+    #actor-section {
+        display: flex;
+        flex-direction: column;
+
+    }
+
+    #picture-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-self: center;
+        width: 200px;
+        height: 16em;
+
+        >img {
+            width: 175px;
+            height: 250px;
+            align-self: center;
+            ;
+        }
+    }
+
+}
+

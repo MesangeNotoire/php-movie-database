@@ -49,41 +49,47 @@ if (!$actor) {
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
 
     <title>Acteur</title>
-    <link rel="stylesheet" type="text/css" href="./css/style-index.css">
     <link rel="stylesheet" type="text/css" href="../css/style-top-menu.css">
-    <link rel="stylesheet" type="text/css" href="./css/style-movie.css">
+    <link rel="stylesheet" type="text/css" href="./css/style-actor.css">
 </head>
 
 <body>
     <div id="top-menu">
         <?php include './layout/header.php'; ?>
     </div>
-    <div id="director-section">
-       <?php if ($actor): ?>
-    <h1><?= htmlspecialchars($actor['name'], ENT_QUOTES, 'UTF-8') ?></h1>
-    <img
-        src="<?= htmlspecialchars($actor['photo'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
-        alt="<?= htmlspecialchars($actor['name'], ENT_QUOTES, 'UTF-8') ?>">
-    <p> <?= htmlspecialchars($actor['description'] ?? '', ENT_QUOTES, 'UTF-8') ?>
-    </p>
-    <h2>Films</h2>
-            <?php if (count($films) > 0): ?>
-                <ul>
-                    <?php foreach ($films as $film): ?>
-                        <li>
-                            <a href="movie.php?id=<?= (int) $film['id'] ?>">
-                                <?= htmlspecialchars($film['title'], ENT_QUOTES, 'UTF-8') ?>
-                            </a>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
+    <div id="actor-section">
+        <?php if ($actor): ?>
+            <div class="picture-wrapper">
+                <img
+                    src="<?= htmlspecialchars($actor['photo'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                    alt="<?= htmlspecialchars($actor['name'], ENT_QUOTES, 'UTF-8') ?>" />
+            </div>
+            <div class="actor-description">
+                <h1><?= htmlspecialchars($actor['name'], ENT_QUOTES, 'UTF-8') ?></h1>
+
+                <p> <?= htmlspecialchars($actor['description'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                </p>
+                <h2>Films</h2>
+                <div class="actor-films">
+                    <?php if (count($films) > 0): ?>
+                        <ul>
+                            <?php foreach ($films as $film): ?>
+                                <li>
+                                    <a href="movie.php?id=<?= (int) $film['id'] ?>">
+                                        <?= htmlspecialchars($film['title'], ENT_QUOTES, 'UTF-8') ?>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                </div>
             <?php else: ?>
                 <p>Aucun film trouvé.</p>
             <?php endif; ?>
 
         <?php else: ?>
-           <p>Acteur introuvable.</p>
+            <p>Acteur introuvable.</p>
         <?php endif; ?>
+            </div>
     </div>
     <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>
