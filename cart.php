@@ -77,6 +77,8 @@ $total = $stmt->fetchColumn()
     <title>Panier</title>
     <link rel="stylesheet" type="text/css" href="../css/style-top-menu.css">
     <link rel="stylesheet" type="text/css" href="./css/style-film-cards.css">
+    <link rel="stylesheet" type="text/css" href="./css/style-cart.css">
+
 
 
 </head>
