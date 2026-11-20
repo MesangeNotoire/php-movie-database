@@ -16,8 +16,12 @@
   --violet-600: #6D28D9;
   --violet-700: #5B21B6;
   --gold-400: #F5B83D;
+  --red: #74121D;
   font-family: 'Montserrat', sans-serif;
   font-family: 'Source Sans 3', sans-serif;
+}
+body * {
+  box-sizing: border-box;
 }
 
 body {
@@ -51,7 +55,7 @@ body {
     color: white;
   }
 
- #password-change {
+ #change-password {
     display: flex;
     justify-self: center;
     margin-top: 1em;
@@ -71,9 +75,72 @@ body {
     padding: 10px 12px;
   }
 
-  #password-change:hover {
+  #change-password:hover {
     background-color: white;
     color: var(--gold-400);
   }
+
+
+  .logout-button {
+    display: flex;
+    justify-self: center;
+    margin-top: 1em;
+    background: var(--red);
+    border: 1px solid var(--red);
+    border-radius: 6px;
+    box-shadow: rgba(0, 0, 0, 0.1) 1px 2px 4px;
+    box-sizing: border-box;
+    color: var(--white);
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 16px;
+    min-height: 40px;
+    outline: 0;
+    padding: 10px 12px;
+  }
+
+  .logout-button:hover {
+    background-color: white;
+    color: var(--red);
+  }
+  
+
+.order-history {
+  >h2 {
+    text-align: center;
+  }
+}
+
+  .order-details {
+    display: flex;
+    justify-content: space-between;
+    margin : 2em;
+    >h2 {
+      color: var(--gold-400);
+    }
+  }
+
+.order-number {
+  margin-left: 2em;
+}
+
+
+  .order-film {
+    display: flex;
+    justify-content: space-between;
+    padding: 2em;
+    background-color: var(--lavender-200);
+    color: var(--lavender-800);
+    margin: 1em;
+    font-size: 1.5em;
+    border-radius: 0.75em;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+
+  }
+
+
+
 
 

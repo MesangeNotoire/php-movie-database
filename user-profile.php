@@ -42,8 +42,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
             $message = "Votre mot de passe a été modifié avec succès.";
         }
-    } else { $message = "Les nouveaux mots de passe ne correspondent pas."; }
-} else {$message = "Votre ancien mot de passe est incorrect.";  }
+    } else {
+        $message = "Les nouveaux mots de passe ne correspondent pas.";
+    }
+} else {
+    $message = "Votre ancien mot de passe est incorrect.";
+}
 ?>
 
 <!DOCTYPE html>
@@ -58,9 +62,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
 
     <title>Mon Profil</title>
-    <link rel="stylesheet" type="text/css" href="./css/style-index.css">
     <link rel="stylesheet" type="text/css" href="../css/style-top-menu.css">
-    <link rel="stylesheet" type="text/css" href="../css/style-cards.css">
+    <link rel="stylesheet" type="text/css" href="./css/style-user-profile.css">
+
 
 
 </head>
@@ -76,42 +80,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php } else { ?>
             <p>Utilisateur introuvable.</p> <?php } ?>
     </div>
-   <?php if (isset($_GET['deja_achete'])) {
-    echo '<p class="error-message">  Vous avez déjà acheté : ' . htmlspecialchars($_GET['deja_achete']) .'. Ce film ne sera pas commandé une deuxième fois.
-        Les autres films ont été commandés avec succès ! </p>';} ?>
+    <?php if (isset($_GET['deja_achete'])) {
+        echo '<p class="error-message">  Vous avez déjà acheté : ' . htmlspecialchars($_GET['deja_achete']) . '. Ce film ne sera pas commandé une deuxième fois.
+        Les autres films ont été commandés avec succès ! </p>';
+    } ?>
+
+    <hr>
     <div class="profile-layout">
 
-        <section class="orders-section">
+        <section class="order-history">
             <h2>Historique des commandes</h2>
             <?php if (!empty($orders)) { ?>
                 <?php foreach ($orders as $order) { ?>
-                    <div class="order">
+                    <div class="order-number">
                         <h3>Commande N° <?php echo $order['id']; ?></h3>
+                    </div>
+                    <div class="order-details">
                         <p>Date : <?php echo date('d/m/Y à H:i', strtotime($order['order_date'])); ?></p>
-                        <p>Total : <?php echo number_format($order['total_amount'], 2); ?> €</p>
-
-                        <h4>Films commandés :</h4>
-                        <?php $sql = "SELECT movies.title, movies.image, order_items.price FROM order_items
+                        <h2>Total : <?php echo number_format($order['total_amount'], 2); ?> €</h2>
+                    </div>
+                    <?php $sql = "SELECT movies.title, movies.image, order_items.price FROM order_items
         INNER JOIN movies ON movies.id = order_items.movie_id
         WHERE order_items.order_id = ?";
 
-                        $stmt = $pdo->prepare($sql);
-                        $stmt->execute([$order['id']]);
-                        $films = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                        ?>
-                        <div class="order-films">
-                            <?php foreach ($films as $film) { ?>
-                                <div class="order-film">
-                                    <img src="<?php echo htmlspecialchars($film['image']); ?>"
-                                        alt="<?php echo htmlspecialchars($film['title']); ?>"
-                                        width="120">
-                                        <div class ="film-details">
+                    $stmt = $pdo->prepare($sql);
+                    $stmt->execute([$order['id']]);
+                    $films = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                    ?>
+                    <div class="order-history">
+                        <?php foreach ($films as $film) { ?>
+                            <div class="order-film">
+                                <img src="<?php echo htmlspecialchars($film['image']); ?>"
+                                    alt="<?php echo htmlspecialchars($film['title']); ?>"
+                                    width="120">
+                                <div class="film-details">
                                     <h4><?php echo htmlspecialchars($film['title']); ?></h4>
                                     <p>Prix : <?php echo number_format($film['price'], 2); ?> € </p>
-                                </div></div>
-                        </div>
-                    <?php } ?>
+                                </div>
+                            </div>
                     </div>
+                <?php } ?>
+    </div>
     </div>
     <hr>
 <?php } ?>
@@ -119,6 +128,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <p class="no-orders">Vous n'avez pas encore passé de commande.</p>
 <?php } ?>
 </section>
+
+
 <section class="password-section">
     <h2>Changer mon mot de passe</h2>
     <p><?php echo htmlspecialchars($message); ?></p>
@@ -129,7 +140,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input type="password" name="new_password" required>
         <label>Confirmer le nouveau mot de passe :</label>
         <input type="password" name="confirm_password" required>
-        <button type="submit">Modifier le mot de passe</button>
+        <button type="submit" id="change-password">Modifier le mot de passe</button>
     </form>
     <a href="user-profile.php"></a>
 </section>
