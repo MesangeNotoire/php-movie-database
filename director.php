@@ -47,9 +47,8 @@ if (!$director) {
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
 
     <title>Réalisateur</title>
-    <link rel="stylesheet" type="text/css" href="./css/style-index.css">
+    <link rel="stylesheet" type="text/css" href="./css/style-director.css">
     <link rel="stylesheet" type="text/css" href="../css/style-top-menu.css">
-    <link rel="stylesheet" type="text/css" href="./css/style-movie.css">
 </head>
 
 <body>
@@ -59,19 +58,26 @@ if (!$director) {
 
     <div id="director-section">
         <?php if ($director): ?>
-            <h1><?= htmlspecialchars($director['name'], ENT_QUOTES, 'UTF-8') ?></h1>
-            <h2>Films</h2>
-
-            <?php if (count($films) > 0): ?>
-                <ul>
-                    <?php foreach ($films as $film): ?>
-                        <li>
-                            <a href="movie.php?id=<?= (int) $film['id'] ?>">
-                                <?= htmlspecialchars($film['title'], ENT_QUOTES, 'UTF-8') ?>
-                            </a>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
+            <div class="picture-wrapper">
+                <img src="<?= htmlspecialchars($director['photo']) ?>"
+                    alt="<?= htmlspecialchars($director['name']) ?>" />
+            </div>
+            <div class="director description">
+                <h1><?= htmlspecialchars($director['name'], ENT_QUOTES, 'UTF-8') ?></h1>
+                 <p><?= htmlspecialchars($director['description']) ?></p>
+                <h2>Films</h2>
+                <div class="director-films">
+                    <?php if (count($films) > 0): ?>
+                        <ul>
+                            <?php foreach ($films as $film): ?>
+                                <li>
+                                    <a href="movie.php?id=<?= (int) $film['id'] ?>">
+                                        <?= htmlspecialchars($film['title'], ENT_QUOTES, 'UTF-8') ?>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                </div>
             <?php else: ?>
                 <p>Aucun film trouvé.</p>
             <?php endif; ?>
@@ -79,11 +85,9 @@ if (!$director) {
         <?php else: ?>
             <p>Réalisateur introuvable.</p>
         <?php endif; ?>
-    </div>
-<img src="<?= htmlspecialchars($director['photo']) ?>"
-     alt="<?= htmlspecialchars($director['name']) ?>">
 
-<p><?= htmlspecialchars($director['description']) ?></p>
+            </div>
+    </div>
     <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>
     </div>
