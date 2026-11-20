@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'connexion_data_base.php';
+require_once './layout/connexion_data_base.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_cart'])) {
     if (!isset($_SESSION['user_id'])) {
         header('Location: user-login.php');

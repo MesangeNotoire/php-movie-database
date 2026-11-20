@@ -2,7 +2,7 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-require_once './connexion_data_base.php';
+require_once './layout/connexion_data_base.php';
 $requete = $pdo->prepare("SELECT * FROM movies WHERE is_kids = 1");
 $requete->execute();
 $films = $requete->fetchAll(PDO::FETCH_ASSOC);

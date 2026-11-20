@@ -5,7 +5,7 @@ if (!isset($_SESSION['user_id'])) {
     header('Location: user-login.php');
     exit;
 }
-require_once 'connexion_data_base.php';
+require_once './layout/connexion_data_base.php';
 
 if (isset($_POST['remove_movie'])) { // supp le film du panier
     $movie_id = filter_input(INPUT_POST, 'movie_id', FILTER_VALIDATE_INT);

@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'connexion_data_base.php';
+require_once './layout/connexion_data_base.php';
 ?>
 <!DOCTYPE html>
 <html lang="fr">

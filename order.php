@@ -5,7 +5,7 @@ if (!isset($_SESSION['user_id'])) {
     header('Location: user-login.php');
     exit;
 }
-require_once 'connexion_data_base.php';
+require_once './layout/connexion_data_base.php';
 
 $user_id = $_SESSION['user_id'];
 try {  $pdo->beginTransaction();

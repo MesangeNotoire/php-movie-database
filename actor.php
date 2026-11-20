@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'connexion_data_base.php';
+require_once './layout/connexion_data_base.php';
 
 // Vérifie que l'ID présent dans l'URL correspond à un ID de la base de données
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);

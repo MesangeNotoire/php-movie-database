@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'connexion_data_base.php';
+require_once './layout/connexion_data_base.php';
 
 $message = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

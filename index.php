@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'connexion_data_base.php';
+require_once './layout/connexion_data_base.php';
 
 $sql = "SELECT * FROM movies WHERE YEAR(release_date) = 2026  ORDER BY RAND() LIMIT 4"; // order by rand pour modifie chaque fois les films 
 $stmt = $pdo->query($sql);

@@ -4,7 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 //Prépare tous les films dont l'ID genre correspond à 1 (Action dans la base de données)
-require_once './connexion_data_base.php';
+require_once './layout/connexion_data_base.php';
 $requete = $pdo->prepare("SELECT * FROM movies WHERE genre_id = 1");
 $requete->execute();
 $films = $requete->fetchAll(PDO::FETCH_ASSOC);

@@ -2,7 +2,7 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-require_once './connexion_data_base.php';
+require_once './layout/connexion_data_base.php';
 $requete = $pdo->prepare("SELECT * FROM movies WHERE genre_id = 2");
 $requete->execute();
 $films = $requete->fetchAll(PDO::FETCH_ASSOC);
