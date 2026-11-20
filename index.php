@@ -20,7 +20,7 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
     <title>Accueil</title>
     <link rel="stylesheet" type="text/css" href="./css/style-index.css">
     <link rel="stylesheet" type="text/css" href="../css/style-top-menu.css">
-    <link rel="stylesheet" type="text/css" href="../css/style-cards.css">
+    <link rel="stylesheet" type="text/css" href="./css/style-film-cards.css">
 
 </head>
 

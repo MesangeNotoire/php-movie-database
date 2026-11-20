@@ -21,7 +21,7 @@ $films = $requete->fetchAll(PDO::FETCH_ASSOC);
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
 
     <title>Action</title>
-    <link rel="stylesheet" type="text/css" href="./css/style-index.css">
+    <link rel="stylesheet" type="text/css" href="./css/style-film-cards.css">
     <link rel="stylesheet" type="text/css" href="../css/style-top-menu.css">
 
 

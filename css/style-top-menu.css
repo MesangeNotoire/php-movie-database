@@ -1,3 +1,10 @@
+/*style des menus de navigation*/
+
+
+/*=================================================================================================
+   1. Variables
+  ================================================================================================*/
+
 :root {
  --lavender-50: #FAF8FF;
   --lavender-100: #F4F1FA;
@@ -21,6 +28,13 @@
 }
 
 
+
+/*=================================================================================================
+   2. Navigation
+  ================================================================================================*/
+
+
+
 nav {
   display: flex;
   justify-content: flex-end;
@@ -32,8 +46,10 @@ nav {
   padding: 1rem;
   box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
   width: 100%;
+
+
   :hover {
-    color: var(--gold-400);
+    color: var(--gold-400);    /* Liens soulignés + changent de couleur au apssage de souris, nécessité accessibilité*/
     text-decoration: underline;
   }
   #logo-container {
@@ -48,6 +64,9 @@ nav {
     }
   }
 }
+
+
+
 
 a{
     text-decoration: none;
@@ -68,21 +87,3 @@ a{
     cursor: pointer;
 }
 
-#searchbar {
-    display: flex;
-    justify-content: center;
-}
-
-input[type="search"]  {
-        background-color: white;
-        border-color: var(--grape);
-        border-style: double;
-        border-radius: .75rem;
-        width: 20em;
-        height: 2em;
-    }
-
-#search {
-    width: 20px;
-    height: 20px;
-}

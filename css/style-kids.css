@@ -21,6 +21,12 @@
   --white: #FFFFFF;
 }
 
+body *{
+    box-sizing: border-box; /*empêche les éléments du site de déborder de la page*/
+    margin: 0;
+    text-wrap: pretty;
+}
+
 
 body {
     background-color: #fff8e8;

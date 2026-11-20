@@ -15,9 +15,8 @@ require_once './layout/connexion_data_base.php';
 
     <title>Connexion</title>
     <link rel="stylesheet" type="text/css" href="./css/style-user-login.css">
-    <link rel="stylesheet" type="text/css" href="./css/style-index.css">
     <link rel="stylesheet" type="text/css" href="../css/style-top-menu.css">
-    <link rel="stylesheet" type="text/css" href="../css/style-cards.css">
+    <link rel="stylesheet" type="text/css" href="./css/style-film-cards.css">
 
 </head>
 
