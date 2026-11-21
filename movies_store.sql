@@ -434,7 +434,7 @@ INSERT INTO `users` (`id`, `username`, `email`, `password`, `created_at`) VALUES
 (5, 'anis', 'anis@gmail.com', '$2y$12$hS7AXs9zN30VQTrxOGfHceYSukcrhGvmbxCwRxrGRzF4DTRhlhKgW', '2026-11-15 21:10:12'),
 (6, 'test2', 'test2@gmail.com', '$2y$12$xd.GOZD7DF3uATINixMFguebuBie4SxJFDnGcwmsDaxgAPr56YpTW', '2026-11-15 21:13:43'),
 (7, 'test3', 'test3@gmail.com', '$2y$12$Np9eWZdgFhJr2joEVFbEE.70Cew5w.EhxYoYM1BSVXDZmsIXtjD12', '2026-11-15 21:15:15');
-
+(8, 'user', 'user@gmail.com', '$2y$12$8dkPyM/KwYm0wX8dAqhK7ueIZcoHxzdrFZrACP3DeR7EQi0Q1l8bW', '2026-11-21 21:36:32')
 --
 -- Index pour les tables déchargées
 --
