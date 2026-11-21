@@ -24,7 +24,7 @@ Etape 4 : ouvrir http://localhost/Movie-database
 
 
 ## Compte de test
-identifiant : user / mot de passe : user
+identifiant : user@gmail.com / mot de passe : user
 
 ## Autrices
 Nouha Kammoun, Melissa Nougal
