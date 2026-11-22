@@ -4,7 +4,7 @@ if (session_status() === PHP_SESSION_NONE) { // session_status = vérifie si la 
 } ?>
 
 <nav>
-    <div id="logo-container"><img id="logo" src="../images-ressources/logo.png" alt="Logo" id="logo"></div>
+    <div id="logo-container"><a href="../index.php"><img id="logo" src="../images-ressources/logo.png" alt="retour à l'accueil"> </a> </div>
     <ul>
         <li><a href="index.php">Accueil</a></li>
         <li><a href="categorie-drama.php">Drama</a></li>

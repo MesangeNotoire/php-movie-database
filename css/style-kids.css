@@ -23,6 +23,7 @@
   --violet-600: #6D28D9;
   --violet-700: #5B21B6;
   --gold-400: #F5B83D;
+  --blue : #A8470E;
   font-family: 'Montserrat', sans-serif;
   font-family: 'Source Sans 3', sans-serif;
   --white: #FFFFFF;
@@ -84,14 +85,14 @@ body {
 }
 
 .film-card h3 {
-    color: #ff7b54;
+    color: var(--blue);
     text-align: center;
     font-size: 21px;
     padding: 0 10px;
 }
 
 .film-card p {
-    color: #555;
+    color: var(--lavender-700);
     text-align: center;
     font-size: 15px;
     line-height: 1.5;
@@ -113,7 +114,7 @@ body {
     width: 85%;
     margin: 10px auto 0;
     padding: 12px;
-    background-color: #ff9f68;
+    background-color: var(--blue);
     color: white;
     border: none;
     border-radius: 20px;

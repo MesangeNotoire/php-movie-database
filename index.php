@@ -37,9 +37,9 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
                     <h2> Movie Database & Co. </h2>
                     <h3> Un clic, un film. </h3>
                     <div id="searchbar">
-                        <form method="GET" action="#searchbar" role="search">
+                        <form method="GET" action="#searchbar" role="search" aria-label="rechercher un film" aria-labelledby="searchbar">
                             <input type="search" id="barre" name="s" placeholder="Rechercher un film par titre ou réalisateur" value="<?= isset($_GET['s']) ? htmlspecialchars($_GET['s'], ENT_QUOTES, 'UTF-8') : '' ?>">
-                            <button type="submit" class="bouton-loupe" aria-label="Rechercher"><img src="./images-ressources/magnifying-glass.svg" /></button>
+                            <button type="submit" class="bouton-loupe" aria-label=""><img src="./images-ressources/magnifying-glass.svg" aria-label="Lancer la recherche" /></button>
                         </form>
                     </div>
                 </div>
