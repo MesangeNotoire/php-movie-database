@@ -47,6 +47,15 @@ body {
     background-color: var(--lavender-800);
 }
 
+a:focus-visible, /* rend la navigation par clavier plus simple*/
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.button:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 3px;
+}
 
 
 

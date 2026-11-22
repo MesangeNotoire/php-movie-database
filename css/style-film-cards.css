@@ -197,3 +197,13 @@ body {
     padding-right: 2em;
     color: var(--gold-400);
 }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.button:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 3px;
+}

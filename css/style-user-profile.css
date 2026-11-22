@@ -29,6 +29,16 @@ body {
   color: var(--lavender-200);
 }
 
+a:focus-visible, /* rend la navigation par clavier plus simple*/
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.button:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 3px;
+}
+
 .user-titles {
   display: flex;
   flex-direction: column;
