@@ -5,9 +5,9 @@ if (!isset($_SESSION['user_id'])) {
     header('Location: user-login.php');
     exit;
 }
-require_once './layout/connexion_data_base.php';
+require_once './layout/connexion_data_base.php'; // Script de connexion à la BDD
 
-if (isset($_POST['remove_movie'])) { // supp le film du panier
+if (isset($_POST['remove_movie'])) { // supprimer le film du panier
     $movie_id = filter_input(INPUT_POST, 'movie_id', FILTER_VALIDATE_INT);
     if ($movie_id) {
         $sql = "DELETE FROM cart_items WHERE user_id = ? AND movie_id = ?";
@@ -30,8 +30,8 @@ if (isset($_GET['add'])) { // ajouter le film de la page de movies
     )
 ";
 
-$stmt = $pdo->prepare($sql);
-$stmt->execute([$user_id, $movie_id, $user_id]);
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$user_id, $movie_id, $user_id]);
     }
     header('Location: cart.php');
     exit;
@@ -55,6 +55,9 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute([$_SESSION['user_id']]);
 
 $films = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+
+
 // calculer le total des films 
 $sql = "SELECT SUM(movies.price) FROM movies INNER JOIN cart_items ON movies.id = cart_items.movie_id
 WHERE cart_items.user_id = ?";
@@ -62,6 +65,11 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute([$_SESSION['user_id']]);
 $total = $stmt->fetchColumn()
 ?>
+
+
+
+
+
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -84,9 +92,13 @@ $total = $stmt->fetchColumn()
 </head>
 
 <body>
+
+<!-- chargement du menu du haut -->
     <div id="top-menu">
         <?php include './layout/header.php'; ?>
     </div>
+
+<!-- Affiche les films ajoutés au panier sous forme de card -->
     <h1>Mon panier</h1>
     <?php if (!empty($films)) { ?>
         <div class="films-container">
@@ -101,9 +113,11 @@ $total = $stmt->fetchColumn()
                     <div id="caractéristiques">
                         <p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
                         <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p>
+
+                        <!-- bouton pour supprimer le film du panier -->
                         <form method="POST">
                             <input type="hidden" name="movie_id" value="<?= (int)$film['id'] ?>">
-                            <button type="submit"   name="remove_movie" class="button">   Supprimer
+                            <button type="submit" name="remove_movie" class="button"> Supprimer
                             </button>
                         </form>
                     </div>
@@ -111,14 +125,20 @@ $total = $stmt->fetchColumn()
             <?php } ?>
         </div>
         </div>
+
+        <!-- script pour calculer le prix total des articles du panier -->
         <h3 class="total">Total : <?php echo number_format((float)$total, 2); ?> €</h3>
         <a href="order.php" class="button">Passer commande</a>
     <?php } else { ?>
+
+    <!-- Si aucun film n'a été ajouté, afficher que le panier est vide -->
         <h3 class="empty-cart">Votre panier est vide.</h3>
     <?php } ?>
 
     </div>
     </div>
+
+    <!-- Chargement du menu du bas -->
 
     <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>

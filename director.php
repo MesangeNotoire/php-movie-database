@@ -51,10 +51,18 @@ if (!$director) {
     <link rel="stylesheet" type="text/css" href="../css/style-top-menu.css">
 </head>
 
+
+<!-- chargement du menu du haut -->
+
 <body>
     <div id="top-menu">
         <?php include './layout/header.php'; ?>
     </div>
+
+
+
+
+    <!-- chargement des informations du réalisateur -->
 
     <div id="director-section">
         <?php if ($director): ?>
@@ -64,7 +72,7 @@ if (!$director) {
             </div>
             <div class="director description">
                 <h1><?= htmlspecialchars($director['name'], ENT_QUOTES, 'UTF-8') ?></h1>
-                 <p><?= htmlspecialchars($director['description']) ?></p>
+                <p><?= htmlspecialchars($director['description']) ?></p>
                 <h2>Films</h2>
                 <div class="director-films">
                     <?php if (count($films) > 0): ?>
@@ -88,6 +96,10 @@ if (!$director) {
 
             </div>
     </div>
+
+
+    <!-- Chargement du menu de bas -->
+
     <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>
     </div>

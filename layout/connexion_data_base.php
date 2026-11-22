@@ -1,3 +1,6 @@
+<!-- script qui permet de relier le site à la base de données, ce script
+ est ensuite chargé sur toutes les pages du site pour éviter les redondances de code -->
+
 <?php
 $host = "localhost";
 $dbname = "movies_store";

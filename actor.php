@@ -1,17 +1,28 @@
+<!-- Page qui affiche des informations sur les acteurs et redirige vers leurs films -->
+
+
+
 <?php
 session_start();
-require_once './layout/connexion_data_base.php';
+require_once './layout/connexion_data_base.php'; // script de connexion à la BDD
+
+
 
 // Vérifie que l'ID présent dans l'URL correspond à un ID de la base de données
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+
 
 // Par défaut, n'affiche pas de résultat
 $actor = null;
 $films = [];
 
+
 // Si l'ID dans l'URL est valide et non nul
 if ($id !== false && $id !== null) {
-    // Alors je prépare les informations du réalisateur via la base de données
+
+    // Alors je prépare les informations de l'acteur via la base de données
+    // En me basant sur son ID tel qu'il est présent dans la base de données
     $stmt = $pdo->prepare('SELECT * FROM actors WHERE id = :id');
     $stmt->execute(['id' => $id]);
     $actor = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -54,9 +65,13 @@ if (!$actor) {
 </head>
 
 <body>
+
+<!-- chargement du menu du haut -->
     <div id="top-menu">
         <?php include './layout/header.php'; ?>
     </div>
+
+<!-- chargement des informations de l'acteur -->
     <div id="actor-section">
         <?php if ($actor): ?>
             <div class="picture-wrapper">
@@ -91,6 +106,9 @@ if (!$actor) {
         <?php endif; ?>
             </div>
     </div>
+
+<!-- Chargement du menu de bas -->
+
     <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>
     </div>

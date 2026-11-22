@@ -84,21 +84,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="user-profile">
         <?php if ($user) { ?>
 
-            <h1>Bienvenue <?php echo htmlspecialchars($user['username']); ?> !</h1>
             <!-- Affiche le nom de l'utilisateur lorsqu'il se connecte sur la page-->
 
+            <h1>Bienvenue <?php echo htmlspecialchars($user['username']); ?> !</h1>
 
+
+            <!-- Sinon affiche un message d'erreur-->
         <?php } else { ?>
             <p>Utilisateur introuvable.</p> <?php } ?>
 
 
     </div>
+
+    <!-- script qui empêche l'utilisateur d'acheter un même film 2 fois -->
+
     <?php if (isset($_GET['deja_achete'])) {
         echo '<p class="error-message">  Vous avez déjà acheté : ' . htmlspecialchars($_GET['deja_achete']) . '. Ce film ne sera pas commandé une deuxième fois.
         Les autres films ont été commandés avec succès ! </p>';
     } ?>
 
     <hr>
+
+    
     <div class="profile-layout">
 
         <section class="order-history">
@@ -143,25 +150,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </section>
 
 
+<!-- Formulaire de changement de mot de passe -->
+
 <section class="password-section">
     <h2>Changer mon mot de passe</h2>
-    
+
     <p><?php echo htmlspecialchars($message); ?></p>
     <form class="formulaire" action="changement-mot-de-passe" method="POST">
         <div class="champ-formulaire">
-        <label for="old-password">Ancien mot de passe :</label>
-        <input type="password" name="old_password" required>
+            <label for="old-password">Ancien mot de passe :</label>
+            <input type="password" name="old_password" required>
         </div>
         <div class="champ-formulaire">
-        <label for="new-password">Nouveau mot de passe :</label>
-        <input type="password" name="new_password" required>
+            <label for="new-password">Nouveau mot de passe :</label>
+            <input type="password" name="new_password" required>
         </div>
         <div class="champ-formulaire">
-        <label for="confirm-password">Confirmer le nouveau mot de passe :</label>
-        <input type="password" name="confirm_password" required>
+            <label for="confirm-password">Confirmer le nouveau mot de passe :</label>
+            <input type="password" name="confirm_password" required>
         </div>
         <div class="action-formulaire">
-        <button type="submit" id="change-password">Modifier le mot de passe</button>
+            <button type="submit" id="change-password">Modifier le mot de passe</button>
         </div>
     </form>
     <a href="user-profile.php"></a>

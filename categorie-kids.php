@@ -2,11 +2,15 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+
+//Prépare tous les films appartenant à la catégorie Kids
 require_once './layout/connexion_data_base.php';
 $requete = $pdo->prepare("SELECT * FROM movies WHERE is_kids = 1");
 $requete->execute();
 $films = $requete->fetchAll(PDO::FETCH_ASSOC);
 ?>
+
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -29,6 +33,9 @@ $films = $requete->fetchAll(PDO::FETCH_ASSOC);
     <div id="top-menu">
         <?php include './layout/header.php'; ?>
     </div>
+
+<!-- Répartis ensuite les informations demandées aux balises HTML sélectionnées  -->
+
     <div class="films-container">
     <?php foreach ($films as $film) { ?>
         <div class="film-card">
@@ -47,6 +54,8 @@ $films = $requete->fetchAll(PDO::FETCH_ASSOC);
                             value="<?php echo htmlspecialchars($film['id']); ?>">
                         <button type="submit" class="button"> Ajouter au panier </button>
                     </form>
+
+
 
 <?php } else { ?>
     <p>Vous devez vous connecter pour ajouter un film au panier.</p>

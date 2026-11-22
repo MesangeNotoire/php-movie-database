@@ -82,6 +82,9 @@ body *{
     font-weight: bold;
 }
 
+
+/* adaptations pour de plus petits écrans */
+
 @media only screen and (max-width: 800px) {
 
     #movie-section {

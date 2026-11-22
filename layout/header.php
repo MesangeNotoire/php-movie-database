@@ -1,8 +1,10 @@
 <?php
 if (session_status() === PHP_SESSION_NONE) { // session_status = vérifie si la session a démarré ou pas // PHP_SESSION_NONE = la session n'est pas encore démarrée
-    session_start(); // on va démarré la session 
+    session_start(); // on va démarrer la session 
 } ?>
 
+
+<!-- Menu du haut qui est chargé sur toutes le spages avec PHP -->
 <nav>
     <div id="logo-container"><a href="../index.php"><img id="logo" src="../images-ressources/logo.png" alt="retour à l'accueil"> </a> </div>
     <ul>

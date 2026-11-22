@@ -1,6 +1,9 @@
 <?php
 session_start();
-require_once './layout/connexion_data_base.php';
+require_once './layout/connexion_data_base.php'; // connexion à la base de données
+
+
+//Préparation des films de 2026
 
 $sql = "SELECT * FROM movies WHERE YEAR(release_date) = 2026  ORDER BY RAND() LIMIT 4"; // order by rand pour modifie chaque fois les films 
 $stmt = $pdo->query($sql);
@@ -24,11 +27,16 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
 
 </head>
 
+
 <body>
+
+<!-- Chargement du menu du haut -->
     <div id="top-menu">
         <?php include './layout/header.php'; ?>
     </div>
 
+
+<!-- Hero banner avec la barre de recherche -->
     <div id="hero-banner">
         <div id="banner-wrapper">
             <img src="" alt="" id="first-picture">
@@ -46,11 +54,17 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
             </div>
         </div>
     </div>
+
+
     <?php
     $recherche = isset($_GET['s']) ? trim($_GET['s']) : '';
     $allfilms = [];
     $alldir = [];
     $allact = [];
+
+/*La recherche est préparée via la base de données avant que l'utilisateur ne tape
+quoi que ce soit dans la barre de recherche, pour éviter les injections SQL */
+
 
     if ($recherche !== '') {
 
@@ -68,6 +82,9 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
     }
     ?>
 
+
+<!-- Puis les résultats sont affichés sous formes de liste en catégories :
+    Films, Réalisateurs, Acteurs -->
 
     <div id="results">
         <?php if (!empty($allfilms) || !empty($alldir) || !empty($allact)): ?>
@@ -102,6 +119,9 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
 
     </div>
     </div>
+
+
+    <!-- Chargement des films de 2026 de la base de données sous forme de cartes -->
     <div id="films-tendance">
         <h2>Les nouveautés de 2026</h2>
         <div class="films-container">
@@ -142,13 +162,8 @@ $films = $stmt->fetchAll(PDO::FETCH_ASSOC); ?>
         </div>
     </div>
 
-    <!-- Paramétrer la recherche en temps réel, par titre de film ou par réalisateur
-     - Mettre un filtre sur la barre de recherche -->
 
-
-
-
-
+<!-- Chargement du menu du bas -->
     <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>
     </div>

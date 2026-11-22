@@ -5,30 +5,31 @@
   ================================================================================================*/
 
 :root {
- --lavender-50: #FAF8FF;
-  --lavender-100: #F4F1FA;
-  --lavender-200: #F1ECFB;
-  --lavender-300: #DDD3F2;
-  --lavender-400: #A9A0C2;
-  --lavender-600: #6B6285;
-  --lavender-700: #3A2F57;
-  --lavender-800: #241C38;
-  --lavender-850: #1B1530;
-  --lavender-900: #1A1428;
-  --lavender-950: #0F0B1A;
-   --violet-300: #A78BFA;
-  --violet-400: #8B5CF6;
-  --violet-500: #7C3AED;
-  --violet-600: #6D28D9;
-  --violet-700: #5B21B6;
-  --gold-400: #F5B83D;
-  font-family: 'Montserrat', sans-serif;
-  font-family: 'Source Sans 3', sans-serif;
-  --white: #FFFFFF;
+    --lavender-50: #FAF8FF;
+    --lavender-100: #F4F1FA;
+    --lavender-200: #F1ECFB;
+    --lavender-300: #DDD3F2;
+    --lavender-400: #A9A0C2;
+    --lavender-600: #6B6285;
+    --lavender-700: #3A2F57;
+    --lavender-800: #241C38;
+    --lavender-850: #1B1530;
+    --lavender-900: #1A1428;
+    --lavender-950: #0F0B1A;
+    --violet-300: #A78BFA;
+    --violet-400: #8B5CF6;
+    --violet-500: #7C3AED;
+    --violet-600: #6D28D9;
+    --violet-700: #5B21B6;
+    --gold-400: #F5B83D;
+    font-family: 'Montserrat', sans-serif;
+    font-family: 'Source Sans 3', sans-serif;
+    --white: #FFFFFF;
 }
 
-body *{
-    box-sizing: border-box; /*empêche les éléments du site de déborder de la page*/
+body * {
+    box-sizing: border-box;
+    /*empêche les éléments du site de déborder de la page*/
     margin: 0;
     text-wrap: pretty;
 }
@@ -49,6 +50,8 @@ body {
 .films-container {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+    /* permet au nombre de cartes de s'adapter en fonction de la taille de l'écran */
+
     gap: 1.5rem;
     padding: 1.5rem 1rem;
     align-items: stretch;
@@ -71,6 +74,7 @@ body {
 .film-card:hover {
     transform: translateY(-8px);
 }
+
 .film-card img {
     display: block;
     width: 100%;
@@ -79,10 +83,12 @@ body {
     object-fit: cover;
     border-radius: 8px;
 }
+
 .film-card form {
     width: 100%;
     margin-top: auto;
 }
+
 .film-card h3 {
     color: var(--gold-400);
     font-size: 1.3em;
@@ -109,6 +115,7 @@ body {
     font-size: 14px;
     line-height: 1.4;
 }
+
 .film-card button.button,
 .film-card a.button {
     display: flex;
@@ -138,6 +145,7 @@ body {
     border-color: var(--lavender-200);
     transform: translateY(-2px);
 }
+
 .presentation {
     text-align: left;
     max-width: 900px;
@@ -157,7 +165,7 @@ body {
     font-size: 17px;
     line-height: 1.8;
     text-shadow: 1px 1px 4px #000000;
-    width : 150px;
+    width: 150px;
 }
 
 
@@ -177,15 +185,15 @@ body {
     font-size: 1em;
     font-weight: bold;
     padding: 5px;
+
     >* {
         color: var(--gold-400);
     }
 }
 
-.total, .empty-cart {
+.total,
+.empty-cart {
     text-align: end;
     padding-right: 2em;
     color: var(--gold-400);
 }
-
-

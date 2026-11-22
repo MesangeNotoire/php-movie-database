@@ -9,6 +9,8 @@ $requete = $pdo->prepare("SELECT * FROM movies WHERE genre_id = 1");
 $requete->execute();
 $films = $requete->fetchAll(PDO::FETCH_ASSOC);
 ?>
+
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -44,9 +46,13 @@ $films = $requete->fetchAll(PDO::FETCH_ASSOC);
                     <a href="./movie.php?id=<?= (int)$film['id'] ?>" id="voir-plus"> Voir plus </a>
                 </p>
                 <div id="caractéristiques">
-                <p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
-                <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p> </div>
-    <a href="./movie.php?id=<?= (int)$film['id'] ?>" class="button"> Voir le film</a>
+                    <p>Année : <?= date('Y', strtotime($film['release_date'])) ?></p>
+                    <p>Prix : <?= htmlspecialchars($film['price']) ?> €</p>
+                </div>
+                <a href="./movie.php?id=<?= (int)$film['id'] ?>" class="button"> Voir le film</a>
+
+
+
                 <!-- Si l'utilisateur est conecté à sa session, alors le bouton Ajouter au Panier apparaît -->
 
                 <?php if (isset($_SESSION['user_id'])) { ?>
@@ -65,6 +71,9 @@ $films = $requete->fetchAll(PDO::FETCH_ASSOC);
             </div>
         <?php } ?>
     </div>
+
+
+    <!-- chargement du menu du bas -->
 
     <div id="bottom-menu">
         <?php include './layout/footer.php'; ?>

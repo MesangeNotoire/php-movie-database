@@ -1,3 +1,5 @@
+/* style de la page réalisateur */
+
 :root {
  --lavender-50: #FAF8FF;
   --lavender-100: #F4F1FA;
@@ -79,6 +81,9 @@ h1 {
    color: var(--gold-400);
    text-decoration: underline;
 }
+
+
+/* adapté pour petits écrans */
 
 @media only screen and (max-width: 800px) {
 

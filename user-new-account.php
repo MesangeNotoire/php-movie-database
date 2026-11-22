@@ -2,13 +2,21 @@
 session_start();
 require_once './layout/connexion_data_base.php';
 
+
+/* Récupère ce qui a été inscrit dans le formulaire par le nouvel utilisateur */
 $message = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username']);
     $email = trim($_POST['email']);
     $password = trim($_POST['password']);
     $password2 = trim($_POST['password2']);
+
+    //Vérification qu'aucun champ n'est vide
     if ($username != "" && $email != "" && $password != "" && $password2 != "") {
+
+    /*Si les deux mots de passe correspondent, les chiffrer dans la BDD
+    ainsi que le reste des informations utilisateur */
+    
         if ($password == $password2) {
             $password_hash = password_hash($password, PASSWORD_DEFAULT);
             $sql = "INSERT INTO users (username, email, password)
@@ -49,11 +57,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 
     <!-- Formulaire d'inscription d'un utilisateur qui s'enregistre pour la première fois -->
-<!--  - Vérifier que l'adresse mail est au bon format, sinon mettre un message d'erreur
-      - Vérifier que le mot de passe respecte des règles de sécurité, sinon mettre un message d'erreur
-      - Vérifier que le mail est bien absent dans la base de données sinon mettre un message d'erreur
-      - Mettre un message spécifique quand un champ est vide
-      - Générer un token CRSF à la connexion -->
 
     <div class="user-login">
         <div class="user-form2">
