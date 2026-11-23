@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : jeu. 19 nov. 2026 à 20:57
+-- Généré le : lun. 23 nov. 2026 à 18:00
 -- Version du serveur : 10.11.16-MariaDB
 -- Version de PHP : 8.5.12
 
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de données : `movies_store`
+-- Base de données : `movies_store1`
 --
 
 -- --------------------------------------------------------
@@ -113,6 +113,13 @@ CREATE TABLE `cart_items` (
   `movie_id` int(11) NOT NULL,
   `added_at` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `cart_items`
+--
+
+INSERT INTO `cart_items` (`id`, `user_id`, `movie_id`, `added_at`) VALUES
+(58, 1, 11, '2026-11-21 22:30:09');
 
 -- --------------------------------------------------------
 
@@ -370,7 +377,10 @@ INSERT INTO `orders` (`id`, `user_id`, `total_amount`, `order_date`, `status`) V
 (6, 1, 52.94, '2026-11-19 16:39:52', 'completed'),
 (7, 1, 9.99, '2026-11-19 20:27:34', 'completed'),
 (8, 1, 7.99, '2026-11-19 20:47:54', 'completed'),
-(9, 1, 7.99, '2026-11-19 20:50:44', 'completed');
+(9, 1, 7.99, '2026-11-19 20:50:44', 'completed'),
+(10, 1, 6.99, '2026-11-20 11:57:07', 'completed'),
+(11, 1, 9.99, '2026-11-20 12:00:49', 'completed'),
+(12, 1, 14.98, '2026-11-21 21:30:07', 'completed');
 
 -- --------------------------------------------------------
 
@@ -408,7 +418,11 @@ INSERT INTO `order_items` (`id`, `order_id`, `movie_id`, `price`) VALUES
 (16, 6, 42, 8.99),
 (17, 7, 38, 9.99),
 (18, 8, 10, 7.99),
-(19, 9, 17, 7.99);
+(19, 9, 17, 7.99),
+(20, 10, 16, 6.99),
+(21, 11, 19, 9.99),
+(22, 12, 18, 8.99),
+(23, 12, 29, 5.99);
 
 -- --------------------------------------------------------
 
@@ -429,12 +443,12 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `username`, `email`, `password`, `created_at`) VALUES
-(1, 'test', 'test@gamil.com', '$2y$12$LgrIiItGPnfiKuKVUHbbLuC8rHLReYNKbwMPGSABxjPoquHByzC46', '2026-11-14 18:35:16'),
+(1, 'test', 'test@gamil.com', '$2y$12$TlB6p.LjEDSYL4angefhXeP3FwAaHwHQSYMOyexx69BFaNfGTi1We', '2026-11-14 18:35:16'),
 (2, 'nouha', 'nouha@gmail.com', '$2y$12$qetSOhFmEqBKKytY69r/aOeMZGirkNcoPlSx.rGFe2TQObizjTZWy', '2026-11-15 18:02:18'),
 (5, 'anis', 'anis@gmail.com', '$2y$12$hS7AXs9zN30VQTrxOGfHceYSukcrhGvmbxCwRxrGRzF4DTRhlhKgW', '2026-11-15 21:10:12'),
 (6, 'test2', 'test2@gmail.com', '$2y$12$xd.GOZD7DF3uATINixMFguebuBie4SxJFDnGcwmsDaxgAPr56YpTW', '2026-11-15 21:13:43'),
 (7, 'test3', 'test3@gmail.com', '$2y$12$Np9eWZdgFhJr2joEVFbEE.70Cew5w.EhxYoYM1BSVXDZmsIXtjD12', '2026-11-15 21:15:15');
-(8, 'user', 'user@gmail.com', '$2y$12$8dkPyM/KwYm0wX8dAqhK7ueIZcoHxzdrFZrACP3DeR7EQi0Q1l8bW', '2026-11-21 21:36:32')
+
 --
 -- Index pour les tables déchargées
 --
@@ -517,7 +531,7 @@ ALTER TABLE `actors`
 -- AUTO_INCREMENT pour la table `cart_items`
 --
 ALTER TABLE `cart_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=59;
 
 --
 -- AUTO_INCREMENT pour la table `directors`
@@ -541,13 +555,13 @@ ALTER TABLE `movies`
 -- AUTO_INCREMENT pour la table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT pour la table `order_items`
 --
 ALTER TABLE `order_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT pour la table `users`
