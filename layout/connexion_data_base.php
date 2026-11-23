@@ -5,7 +5,7 @@
 $host = "localhost";
 $dbname = "movies_store";
 $username = "root";
-$password = "123456";
+$password = "";
 try {
     $pdo = new PDO(
         "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
