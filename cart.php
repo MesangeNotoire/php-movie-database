@@ -19,34 +19,59 @@ if (isset($_POST['remove_movie'])) { // supprimer le film du panier
     exit;
 }
 
-if (isset($_GET['add'])) { // ajouter le film de la page de movies 
-    $movie_id = filter_input(INPUT_GET, 'add', FILTER_VALIDATE_INT);
-    if ($movie_id) {
-        $user_id = $_SESSION['user_id'];
-        $sql = " INSERT IGNORE INTO cart_items (user_id, movie_id)
-    SELECT ?, m.id FROM movies m WHERE m.id = ?
-    AND NOT EXISTS ( SELECT 1 FROM order_items oi INNER JOIN orders o ON o.id = oi.order_id
-        WHERE oi.movie_id = m.id AND o.user_id = ? AND o.status = 'completed'
-    )
-";
-
+if (isset($_POST['movie_id'])) {
+    $movie_id = filter_input(INPUT_POST, 'movie_id', FILTER_VALIDATE_INT);
+    $user_id = $_SESSION['user_id'];
+    if ($movie_id) { // si l'utilisateur a deja acheté le film : le film ne sera pas ajouter au panier 
+        $sql = "SELECT COUNT(*)FROM order_items oi
+                INNER JOIN orders o ON o.id = oi.order_id
+                WHERE oi.movie_id = ? AND o.user_id = ? AND o.status = 'completed'";
         $stmt = $pdo->prepare($sql);
-        $stmt->execute([$user_id, $movie_id, $user_id]);
+        $stmt->execute([$movie_id, $user_id]);
+        $deja_achete = $stmt->fetchColumn();
+        if ($deja_achete > 0) {
+            $_SESSION['cart_message'] = "Vous avez deja acheté ce film. Vous ne pouvez pas l'ajouter à nouveau au panier.";
+        } else {
+            $sql = "INSERT IGNORE INTO cart_items (user_id, movie_id)
+                    SELECT ?, id FROM movies WHERE id = ?";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([$user_id, $movie_id]);  }
     }
     header('Location: cart.php');
     exit;
 }
 
-if (isset($_POST['movie_id'])) {  // ajouter le film au panier 
+if (isset($_GET['add']) || isset($_POST['movie_id'])) {  // ajouter le film au panier 
 
-    $movie_id = (int) $_POST['movie_id'];
+     if (isset($_GET['add'])) {
+        $movie_id = filter_input(INPUT_GET, 'add', FILTER_VALIDATE_INT);
+    } else {
+        $movie_id = filter_input(INPUT_POST, 'movie_id', FILTER_VALIDATE_INT);
+    }
     $user_id = $_SESSION['user_id'];
-    $sql = "INSERT IGNORE INTO cart_items (user_id, movie_id)
-            VALUES (?, ?)";
+    if ($movie_id) {
+        //on va  verifier si le film a été  deja acheté ou pas 
+        $sql = "SELECT COUNT(*) FROM order_items oi
+                INNER JOIN orders o ON o.id = oi.order_id
+                WHERE oi.movie_id = ? AND o.user_id = ? AND o.status = 'completed'";
 
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([$user_id, $movie_id]);
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$movie_id, $user_id]);
+        $deja_achete = $stmt->fetchColumn();
+
+        if ($deja_achete > 0) {
+         $_SESSION['cart_message'] = "Vous avez déjà acheté ce film. Vous ne pouvez pas l'ajouter à nouveau au panier.";
+        } else {
+            $sql = "INSERT IGNORE INTO cart_items (user_id, movie_id)
+                    SELECT ?, id FROM movies WHERE id = ?";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([$user_id, $movie_id]);
+        }
+    }
+    header('Location: cart.php');
+    exit;
 }
+
 // récupérer les films du panier
 $sql = "SELECT movies.* FROM movies INNER JOIN cart_items ON movies.id = cart_items.movie_id
         WHERE cart_items.user_id = ?";
@@ -100,6 +125,13 @@ $total = $stmt->fetchColumn()
 
 <!-- Affiche les films ajoutés au panier sous forme de card -->
     <h1>Mon panier</h1>
+    <?php // affichier le message dans le panier 
+if (isset($_SESSION['cart_message'])) {
+    echo '<p class="cart-message">'  . htmlspecialchars($_SESSION['cart_message'])  . '</p>';
+
+    unset($_SESSION['cart_message']); // unset = effacer le message aprés l'affichage 
+}
+?>
     <?php if (!empty($films)) { ?>
         <div class="films-container">
             <?php foreach ($films as $film) { ?>

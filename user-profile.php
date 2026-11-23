@@ -15,7 +15,7 @@ $stmt->execute([$_SESSION['user_id']]);
 
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
 // récupérer les commandes de l'utilisateur
-$sql = "SELECT * FROM orders WHERE user_id = ? ORDER BY order_date DESC";
+$sql = "SELECT * FROM orders WHERE user_id = ? ORDER BY order_date ASC";
 $stmt = $pdo->prepare($sql);
 $stmt->execute([$_SESSION['user_id']]);
 $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -38,23 +38,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
 
-    if ($NUser && password_verify($old_password, $NUser['password'])) {
-        if ($new_password === $confirm_password) {
-            $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
-
-            $sql = "UPDATE users SET password = ? WHERE id = ?";
-            $stmt = $pdo->prepare($sql);
-            $stmt->execute([
-                $hashed_password,
-                $_SESSION['user_id']
-            ]);
-            $message = "Votre mot de passe a été modifié avec succès.";
-        }
-    } else {
+    if (!$NUser || !password_verify($old_password, $NUser['password'])) { // Vérifier l'ancien mot de passe
+        $message = "Votre ancien mot de passe est incorrect.";
+    } elseif ($new_password !== $confirm_password) {
         $message = "Les nouveaux mots de passe ne correspondent pas.";
+    } else {
+        $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
+
+        $sql = "UPDATE users SET password = ? WHERE id = ?";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            $hashed_password,
+            $_SESSION['user_id']
+        ]);
+        $message = "Votre mot de passe a été modifié avec succès.";
     }
-} else {
-    $message = "Votre ancien mot de passe est incorrect.";
 }
 ?>
 
@@ -105,15 +103,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <hr>
 
-    
+
     <div class="profile-layout">
 
         <section class="order-history">
             <h2>Historique des commandes</h2>
             <?php if (!empty($orders)) { ?>
-                <?php foreach ($orders as $order) { ?>
+                <?php $numero_commande = 0; ?>
+                <?php foreach ($orders as $order): ?>
+                    <?php $numero_commande++; ?>
                     <div class="order-number">
-                        <h3>Commande N° <?php echo $order['id']; ?></h3>
+                        <h3>Commande N° <?php echo $numero_commande; ?></h3>
                     </div>
                     <div class="order-details">
                         <p>Date : <?php echo date('d/m/Y à H:i', strtotime($order['order_date'])); ?></p>
@@ -138,50 +138,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <p>Prix : <?php echo number_format($film['price'], 2); ?> € </p>
                                 </div>
                             </div>
+                        <?php } ?>
                     </div>
-                <?php } ?>
+
+
+                    <hr>
+                <?php endforeach; ?>
+            <?php } else { ?>
+                <p class="no-orders">Vous n'avez pas encore passé de commande.</p>
+            <?php } ?>
+        </section>
+
+
+        <!-- Formulaire de changement de mot de passe -->
+
+        <section class="password-section">
+            <h2>Changer mon mot de passe</h2>
+
+            <p><?php echo htmlspecialchars($message); ?></p>
+            <form class="formulaire" action="user-profile.php" method="POST">
+                <div class="champ-formulaire">
+                    <label for="old-password">Ancien mot de passe :</label>
+                    <input type="password" name="old_password" required>
+                </div>
+                <div class="champ-formulaire">
+                    <label for="new-password">Nouveau mot de passe :</label>
+                    <input type="password" name="new_password" required>
+                </div>
+                <div class="champ-formulaire">
+                    <label for="confirm-password">Confirmer le nouveau mot de passe :</label>
+                    <input type="password" name="confirm_password" required>
+                </div>
+                <div class="action-formulaire">
+                    <button type="submit" id="change-password">Modifier le mot de passe</button>
+                </div>
+            </form>
+            <a href="user-profile.php"></a>
+        </section>
+        <div class="logout-container">
+            <a href="./logout.php" class="logout-button">Déconnexion</a>
+        </div>
     </div>
+    <div id="bottom-menu">
+        <?php include './layout/footer.php'; ?>
     </div>
-    <hr>
-<?php } ?>
-<?php } else { ?>
-    <p class="no-orders">Vous n'avez pas encore passé de commande.</p>
-<?php } ?>
-</section>
-
-
-<!-- Formulaire de changement de mot de passe -->
-
-<section class="password-section">
-    <h2>Changer mon mot de passe</h2>
-
-    <p><?php echo htmlspecialchars($message); ?></p>
-    <form class="formulaire" action="changement-mot-de-passe" method="POST">
-        <div class="champ-formulaire">
-            <label for="old-password">Ancien mot de passe :</label>
-            <input type="password" name="old_password" required>
-        </div>
-        <div class="champ-formulaire">
-            <label for="new-password">Nouveau mot de passe :</label>
-            <input type="password" name="new_password" required>
-        </div>
-        <div class="champ-formulaire">
-            <label for="confirm-password">Confirmer le nouveau mot de passe :</label>
-            <input type="password" name="confirm_password" required>
-        </div>
-        <div class="action-formulaire">
-            <button type="submit" id="change-password">Modifier le mot de passe</button>
-        </div>
-    </form>
-    <a href="user-profile.php"></a>
-</section>
-<div class="logout-container">
-    <a href="./logout.php" class="logout-button">Déconnexion</a>
-</div>
-
-<div id="bottom-menu">
-    <?php include './layout/footer.php'; ?>
-</div>
 
 </body>
 

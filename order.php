@@ -32,10 +32,11 @@ INNER JOIN orders o ON o.id = oi.order_id
 
 
     /// suppr les films  qui sont deja achetés du panier
+    $sql = "DELETE FROM cart_items WHERE user_id = ? AND movie_id = ?";
+
+    $stmt_delete = $pdo->prepare($sql);
     foreach ($films_deja_achetes as $film) {
-        $sql = "DELETE FROM cart_items WHERE user_id = ? AND movie_id = ?";
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([$user_id, $film['id']]);
+        $stmt_delete->execute([$user_id, $film['id']]);
     }
 
 
@@ -52,7 +53,7 @@ INNER JOIN orders o ON o.id = oi.order_id
 
 
     //vérifier si le panier est vide
-    if (empty($films)) {
+    if (empty($films)) {$pdo->commit();
         header('Location: cart.php?message=already_purchased');
         exit;
     }
